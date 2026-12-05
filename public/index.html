@@ -685,63 +685,99 @@
           speakText(text);
         }
       }
-      // 4. Gọi AI nhiều lượt (giữ ngữ cảnh hội thoại & kiểm tra lỗi chặt chẽ)
+      // 4. Kết nối trực tiếp tới Backend Vercel (/api/chat) của dự án
       async function generateAIReply(userPrompt, fileName, fileText) {
-        var combinedPrompt = userPrompt || 'Hãy hỗ trợ tôi về tài liệu đính kèm này.';
-        if (fileName) {
-          combinedPrompt += '\n\n[Tài liệu đính kèm: ' + fileName + ']';
-          if (fileText) combinedPrompt += '\nNội dung tài liệu:\n' + fileText.slice(0, 12000);
-        }
-
-        // Ưu tiên 1: Gọi qua server Vercel nếu có BACKEND_ENDPOINT
-        if (BACKEND_ENDPOINT) {
-          var res = await fetch(BACKEND_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: combinedPrompt, systemPrompt: SYSTEM_PROMPT })
+        var pastHistory = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '[]');
+        // Lấy tối đa 10 lượt hội thoại trước đó để gửi kèm ngữ cảnh
+        var historyPayload = [];
+        for (var i = 0; i < pastHistory.length - 1; i++) {
+          historyPayload.push({
+            role: pastHistory[i].role,
+            text: pastHistory[i].text
           });
-          if (!res.ok) throw new Error('Lỗi kết nối máy chủ AI (' + res.status + ')');
-          var data = await res.json();
-          return data.reply || data.text || 'Mình đã tiếp nhận nội dung bạn chia sẻ.';
+        }
+        if (historyPayload.length > 10) {
+          historyPayload = historyPayload.slice(-10);
         }
 
-        // Ưu tiên 2: Gọi trực tiếp Google Gemini API bằng API Key
-        var activeKey = (localStorage.getItem(STORAGE_KEY) || DEFAULT_API_KEY).trim();
-        if (activeKey) {
-          var past = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '[]').slice(-8);
-          var contents = [];
-          for (var i = 0; i < past.length - 1; i++) {
-            contents.push({
-              role: past[i].role === 'user' ? 'user' : 'model',
-              parts: [{ text: past[i].text }]
-            });
-          }
-          contents.push({ role: 'user', parts: [{ text: combinedPrompt }] });
+        var response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: userPrompt || 'Hãy hỗ trợ tôi về tài liệu đính kèm này.',
+            history: historyPayload,
+            fileName: fileName || '',
+            fileContent: fileText || ''
+          })
+        });
 
-          var url = 'https://googleapis.com' + GEMINI_MODEL + ':generateContent?key=' + encodeURIComponent(activeKey);
-          var gRes = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-              contents: contents
-            })
-          });
-
-          var gData = await gRes.json();
-          if (!gRes.ok) {
-            var errMsg = (gData && gData.error && gData.error.message) ? gData.error.message : 'Mã API Key không hợp lệ hoặc hết hạn mức.';
-            throw new Error(errMsg);
-          }
-
-          if (gData && gData.candidates && gData.candidates[0] && gData.candidates[0].content && gData.candidates[0].content.parts[0]) {
-            return gData.candidates[0].content.parts[0].text;
-          }
-          return 'Mình đã lắng nghe chia sẻ của bạn, nhưng hiện chưa thể tạo phản hồi phù hợp. Bạn có thể diễn đạt lại cụ thể hơn được không?';
+        var data = await response.json();
+        if (!response.ok || data.error) {
+          throw new Error(data.error || ('Lỗi máy chủ (' + response.status + ')'));
         }
 
-        return 'Để Trợ lý AI phản hồi thông minh theo ngữ cảnh của bạn, vui lòng nhấn nút "Cấu hình API Key" ở góc trên khung chat và dán mã API Key Google AI Studio vào nhé.';
+        return data.reply || 'Mình đã ghi nhận chia sẻ của bạn.';
       }
+
+      // Định dạng nhẹ văn bản trả về từ AI (chuyển **in đậm** sang thẻ <strong> an toàn)
+      function formatAssistantText(rawText) {
+        var escaped = escapeHtml(rawText);
+        // Chuyển **nội dung** thành <strong>nội dung</strong>
+        escaped = escaped.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        var lines = escaped.split('\n');
+        var html = '';
+        for (var i = 0; i < lines.length; i++) {
+          if (lines[i].trim() !== '') {
+            html += '<p>' + lines[i] + '</p>';
+          }
+        }
+        return html;
+      }
+
+      // Ghi đè lại hàm renderMessage để hỗ trợ in đậm đẹp mắt cho phản hồi AI
+      renderMessage = function (role, text, time, save) {
+        if (!stream) return;
+        var msgTime = time || new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        var author = role === 'user' ? 'Bạn' : 'Trợ lý AI SAFE NET';
+
+        var htmlBody = '';
+        if (role === 'assistant') {
+          htmlBody = formatAssistantText(text);
+        } else {
+          var lines = text.split('\n');
+          for (var i = 0; i < lines.length; i++) {
+            if (lines[i].trim() !== '') {
+              htmlBody += '<p>' + escapeHtml(lines[i]) + '</p>';
+            }
+          }
+        }
+
+        var speakBtn = '';
+        if (role === 'assistant') {
+          speakBtn =
+            '<div><button type="button" class="btn-speak" aria-label="Nghe phản hồi">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>' +
+            '<span>Nghe phản hồi</span></button></div>';
+        }
+
+        var article = document.createElement('article');
+        article.className = 'msg msg--' + role;
+        article.innerHTML =
+          '<div class="msg__meta"><span>' + author + '</span><time>' + msgTime + '</time></div>' +
+          '<div class="msg__bubble">' + htmlBody + '</div>' + speakBtn;
+
+        stream.appendChild(article);
+        stream.scrollTop = stream.scrollHeight;
+
+        if (save) {
+          var history = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '[]');
+          history.push({ role: role, text: text, time: msgTime });
+          localStorage.setItem(STORAGE_HISTORY, JSON.stringify(history));
+        }
+        if (role === 'assistant' && autoRead) {
+          speakText(text.replace(/\*\*/g, ''));
+        }
+      };
 
       if (form) {
         form.addEventListener('submit', async function (e) {
@@ -770,7 +806,7 @@
             renderMessage('assistant', reply, null, true);
           } catch (err) {
             typing.remove();
-            renderMessage('assistant', 'Không thể kết nối tới dịch vụ AI (' + err.message + '). Bạn vui lòng kiểm tra lại API Key hoặc mạng internet nhé.', null, true);
+            renderMessage('assistant', 'Hệ thống AI tạm thời chưa phản hồi (' + err.message + '). Bạn vui lòng thử gửi lại sau ít phút nhé.', null, true);
           }
         });
       }
@@ -779,7 +815,8 @@
       function speakText(text) {
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
-        var utter = new SpeechSynthesisUtterance(text);
+        var cleanText = text.replace(/\*\*/g, '').replace(/•/g, '');
+        var utter = new SpeechSynthesisUtterance(cleanText);
         utter.lang = 'vi-VN';
         utter.rate = 0.96;
         window.speechSynthesis.speak(utter);
@@ -837,7 +874,7 @@
         });
       }
 
-      // 6. Đính kèm & đọc tệp
+      // 6. Đính kèm & đọc nội dung tệp gửi lên /api/chat
       function clearFile() {
         currentFile = null;
         currentFileText = '';
@@ -852,10 +889,14 @@
             currentFile = inputFile.files[0];
             if (fileNameEl) fileNameEl.textContent = 'Đã chọn tài liệu: ' + currentFile.name;
             if (filePreview) filePreview.hidden = false;
-            if (currentFile.name.toLowerCase().endsWith('.txt')) {
+
+            var lowerName = currentFile.name.toLowerCase();
+            if (lowerName.endsWith('.txt') || lowerName.endsWith('.md') || lowerName.endsWith('.csv') || lowerName.endsWith('.json')) {
               var r = new FileReader();
               r.onload = function (ev) { currentFileText = ev.target.result || ''; };
               r.readAsText(currentFile, 'UTF-8');
+            } else {
+              currentFileText = '[Tệp đính kèm định dạng ' + currentFile.name.split('.').pop().toUpperCase() + ': ' + currentFile.name + ']';
             }
             syncInput();
           }
