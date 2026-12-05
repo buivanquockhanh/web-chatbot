@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <!-- Thư viện hiển thị chuẩn công thức Toán, Lý, Hóa ($...$ và $$...$$) -->
   <link rel="stylesheet" href="https://jsdelivr.net" />
   <script defer src="https://jsdelivr.net"></script>
   <script defer src="https://jsdelivr.net"></script>
@@ -30,7 +29,6 @@
       --radius-lg: 16px;
       --shadow-card: 0 3px 16px rgba(67, 122, 90, 0.06);
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -39,19 +37,16 @@
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px;
       line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
     }
     body.is-locked { overflow: hidden; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Thanh thông báo khẩn cấp */
     .emergency-bar { background-color: var(--bg-sage-light); border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
     .emergency-bar__inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 20px; }
     .emergency-bar p { margin: 0; }
-    .emergency-bar strong { color: var(--text-main); font-weight: 600; }
+    .emergency-bar strong { color: var(--text-main); }
 
-    /* Header */
     .site-header { background-color: var(--bg-surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
     .site-header__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 20px; }
     .brand { display: flex; align-items: center; gap: 12px; }
@@ -63,8 +58,8 @@
     .brand__title { margin: 0; font-size: 17px; font-weight: 600; }
     .brand__sub { margin: 1px 0 0; font-size: 13px; color: var(--text-muted); }
     .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    /* Nút bấm */
+  </style>
+  <style>
     button { font-family: inherit; cursor: pointer; transition: 0.18s ease; }
     .btn-link { background: none; border: none; padding: 0; color: var(--sage-dark); font-size: 13px; font-weight: 500; text-decoration: underline; white-space: nowrap; }
     .btn-secondary {
@@ -89,7 +84,7 @@
     .btn-icon-sm { width: 26px; height: 26px; }
     .btn-icon:hover, .btn-icon-sm:hover { background-color: var(--bg-subtle); color: var(--text-main); }
     .btn-icon.is-recording { background-color: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
-    /* Phần giới thiệu & Ba trụ cột 3A */
+
     .hero-section { padding: 24px 20px 8px; }
     .hero-banner {
       background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
@@ -100,7 +95,7 @@
       background-color: var(--sage-soft); color: var(--sage-dark); font-size: 12px; font-weight: 500; margin-bottom: 8px;
     }
     .hero-banner h2 { margin: 0 0 8px; font-size: 21px; font-weight: 600; line-height: 1.35; }
-    .hero-banner h2 em { font-style: italic; color: var(--sage-dark); font-weight: 600; }
+    .hero-banner h2 em { font-style: italic; color: var(--sage-dark); }
     .hero-banner p { margin: 0; color: var(--text-muted); max-width: 760px; font-size: 14.5px; }
 
     .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
@@ -109,7 +104,6 @@
     .pillar-card h3 { margin: 0 0 5px; font-size: 15px; font-weight: 600; }
     .pillar-card p { margin: 0; font-size: 13.5px; color: var(--text-muted); }
 
-    /* Bố cục 2 cột */
     .workspace { display: grid; grid-template-columns: 300px 1fr; gap: 22px; padding: 18px 20px 32px; align-items: start; }
     .sidebar { display: flex; flex-direction: column; gap: 16px; }
     .card { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-card); }
@@ -137,7 +131,6 @@
     }
     .action-link:hover { background-color: var(--sage-soft); border-color: var(--sage-border); }
 
-    /* Khung Chat */
     .chat-panel {
       background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card); display: flex; flex-direction: column; height: 620px; overflow: hidden;
@@ -167,7 +160,6 @@
     }
     .btn-speak:hover { background-color: var(--bg-subtle); color: var(--text-main); }
 
-    /* Khu vực nhập liệu */
     .composer { padding: 14px 18px; border-top: 1px solid var(--border); background-color: var(--bg-surface); }
     .file-preview {
       display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; margin-bottom: 8px;
@@ -183,12 +175,10 @@
     .composer-left, .composer-right { display: flex; align-items: center; gap: 8px; }
     .hint-text { font-size: 12px; color: var(--text-muted); }
 
-    /* Footer */
     .site-footer { border-top: 1px solid var(--border); background-color: var(--bg-surface); padding: 20px 0; font-size: 13px; color: var(--text-muted); }
     .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
     .footer-hotlines { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 500; color: var(--text-main); }
 
-    /* Modal */
     .modal {
       position: fixed; inset: 0; background-color: rgba(36, 51, 44, 0.45);
       display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 200;
@@ -225,7 +215,6 @@
   </style>
 </head>
 <body class="is-locked">
-  <!-- Hộp thoại nhắc nhở mở đầu -->
   <div id="welcome-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div class="modal__box">
       <div class="modal__head">
@@ -255,8 +244,6 @@
       <div class="modal__foot">Vui lòng nhấn nút đóng ở góc trên bên phải để tắt thông báo và bắt đầu sử dụng trang web.</div>
     </div>
   </div>
-
-  <!-- Thanh hỗ trợ khẩn cấp -->
   <div class="emergency-bar" role="region" aria-label="Hỗ trợ khẩn cấp">
     <div class="container emergency-bar__inner">
       <p>Nếu bạn hoặc người thân đang bị đe dọa, ép buộc hoặc mất an toàn, hãy gọi Tổng đài Quốc gia Bảo vệ Trẻ em <strong>111</strong> (miễn phí, 24/7).</p>
@@ -264,7 +251,6 @@
     </div>
   </div>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="container site-header__inner">
       <div class="brand">
@@ -288,7 +274,6 @@
     </div>
   </header>
 
-  <!-- Giới thiệu & 3 Trụ cột -->
   <section class="container hero-section">
     <div class="hero-banner">
       <span class="hero-tag">Hệ thống hỗ trợ an toàn số thích ứng</span>
@@ -313,8 +298,6 @@
       </div>
     </div>
   </section>
-
-  <!-- Khu vực chính -->
   <main class="container workspace">
     <aside class="sidebar">
       <div class="card">
@@ -336,7 +319,6 @@
       <div class="card">
         <h2 class="card__title">Kênh thực hành & Chia sẻ kín</h2>
         <div class="action-links">
-          <!-- Thay thuộc tính href bên dưới bằng đường dẫn thực tế của bạn -->
           <a href="#" id="link-shield" class="action-link">
             <span>DIGITAL SHIELD · Lá chắn số</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -353,8 +335,6 @@
         <p class="card__desc" style="margin-bottom:0;">SAFE NET 3A là công cụ hỗ trợ giáo dục và tham vấn ban đầu, không thay thế chuyên viên tâm lý hay cơ quan chức năng. Vui lòng không nhập họ tên thật, địa chỉ nhà, mật khẩu hay hình ảnh riêng tư.</p>
       </div>
     </aside>
-
-    <!-- Khung Chatbot -->
     <section class="chat-panel" aria-label="Khung trò chuyện tham vấn">
       <div class="chat-topbar">
         <div class="chat-status">
@@ -393,6 +373,252 @@
           <textarea id="user-input" class="composer-textarea" rows="1" maxlength="4000" placeholder="Chia sẻ câu chuyện của bạn bên dưới (Enter để gửi, Shift + Enter để xuống dòng)..."></textarea>
 
           <div class="composer-bar">
+            <div class="composer-left">
+              <input type="file" id="input-file" accept=".pdf,.docx,.txt" hidden />
+              <button type="button" id="btn-attach" class="btn-icon" title="Đính kèm tài liệu (PDF, DOCX, TXT)" aria-label="Đính kèm tài liệu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </button>
+
+              <button type="button" id="btn-mic" class="btn-icon" title="Nhập bằng giọng nói" aria-label="Thu âm giọng nói">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+
+              <span id="voice-hint" class="hint-text" aria-live="polite">Không nhập mật khẩu hoặc thông tin nhạy cảm.</span>
+            </div>
+
+            <div class="composer-right">
+              <span id="char-count" class="hint-text">0/4000</span>
+              <button type="submit" id="btn-submit" class="btn-primary" disabled>
+                <span>Gửi</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>Dự án KHKT SAFE NET 3A · Không cần tài khoản để nhắn tin · Cam kết bảo mật & An toàn</div>
+      <div class="footer-hotlines">
+        <span>111 Bảo vệ trẻ em</span>
+        <span>113 Công an</span>
+        <span>115 Cấp cứu y tế</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="handbook-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="handbook-title" hidden>
+    <div class="modal__box">
+      <div class="modal__head">
+        <div>
+          <span class="modal__eyebrow">HỆ THỐNG HỖ TRỢ AN TOÀN SỐ</span>
+          <h2 id="handbook-title">Cẩm nang hành động SAFE NET 3A</h2>
+        </div>
+        <button type="button" id="btn-close-handbook" class="btn-icon" aria-label="Đóng cẩm nang">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="handbook-block">
+          <h3>A1 Awareness · Nhận diện</h3>
+          <p>Trang bị kiến thức nền tảng về biểu hiện, các hình thức bắt nạt trực tuyến phổ biến, nguyên nhân, hậu quả và cách bảo vệ thông tin cá nhân.</p>
+        </div>
+        <div class="handbook-block">
+          <h3>A2 Action · Hành động</h3>
+          <p>Chuyển hóa kiến thức thành kỹ năng ứng phó qua hệ thống tương tác DIGITAL SHIELD với 10 tình huống giả định sát thực tế, rèn luyện sự bình tĩnh và lưu giữ bằng chứng trước khi chặn tài khoản vi phạm.</p>
+        </div>
+        <div class="handbook-block">
+          <h3>A3 Assistance · Hỗ trợ</h3>
+          <p>Chủ động trò chuyện cùng hệ thống SAFE NET 3A để nhận diện vấn đề, gợi ý cách ứng phó, chia sẻ tại Padlet tâm sự kín hoặc kết nối người lớn tin cậy và tổng đài miễn phí 111.</p>
+        </div>
+        <ul class="rules-list">
+          <li><strong>Không im lặng chịu đựng:</strong> Luôn tìm người lớn đáng tin cậy hoặc kênh hỗ trợ đồng hành.</li>
+          <li><strong>Không đáp trả tiêu cực:</strong> Tránh đôi co, xúc phạm ngược lại hoặc chia sẻ thêm nội dung gây tổn thương.</li>
+          <li><strong>Giữ kín thông tin cá nhân:</strong> Tuyệt đối không gửi mật khẩu, mã OTP, địa chỉ nhà hay ảnh nhạy cảm.</li>
+          <li><strong>Lưu giữ bằng chứng:</strong> Chụp màn hình tin nhắn, đường link, tài khoản vi phạm trước khi chặn.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var welcomeModal = document.getElementById('welcome-modal');
+      var btnCloseWelcome = document.getElementById('btn-close-welcome');
+      var btnOpenWelcome = document.getElementById('btn-open-welcome');
+
+      var handbookModal = document.getElementById('handbook-modal');
+      var btnOpenHandbook = document.getElementById('btn-open-handbook');
+      var btnCloseHandbook = document.getElementById('btn-close-handbook');
+
+      var form = document.getElementById('chat-form');
+      var input = document.getElementById('user-input');
+      var stream = document.getElementById('chat-stream');
+      var btnSubmit = document.getElementById('btn-submit');
+      var charCount = document.getElementById('char-count');
+
+      var btnMic = document.getElementById('btn-mic');
+      var voiceHint = document.getElementById('voice-hint');
+      var btnTts = document.getElementById('btn-toggle-tts');
+      var ttsLabel = document.getElementById('tts-label');
+      var btnNewChat = document.getElementById('btn-new-chat');
+
+      var btnAttach = document.getElementById('btn-attach');
+      var inputFile = document.getElementById('input-file');
+      var filePreview = document.getElementById('file-preview');
+      var fileNameEl = document.getElementById('file-name');
+      var btnClearFile = document.getElementById('btn-clear-file');
+
+      var autoRead = false;
+      var currentFile = null;
+      var currentFileText = '';
+      var STORAGE_HISTORY = 'safenet_3a_ui_history';
+
+      // 1. Hộp thoại mở đầu & Cẩm nang 3A
+      btnCloseWelcome.addEventListener('click', function () {
+        welcomeModal.hidden = true;
+        document.body.classList.remove('is-locked');
+        input.focus();
+      });
+      btnOpenWelcome.addEventListener('click', function () {
+        welcomeModal.hidden = false;
+        document.body.classList.add('is-locked');
+      });
+
+      btnOpenHandbook.addEventListener('click', function () { handbookModal.hidden = false; });
+      btnCloseHandbook.addEventListener('click', function () { handbookModal.hidden = true; });
+      handbookModal.addEventListener('click', function (e) {
+        if (e.target === handbookModal) handbookModal.hidden = true;
+      });
+
+      // 2. Co giãn ô nhập liệu & Enter gửi tin
+      function syncInput() {
+        input.style.height = 'auto';
+        input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+        charCount.textContent = input.value.length + '/4000';
+        btnSubmit.disabled = input.value.trim().length === 0 && !currentFile;
+      }
+
+      input.addEventListener('input', syncInput);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          if (!btnSubmit.disabled) form.dispatchEvent(new Event('submit', { cancelable: true }));
+        }
+      });
+      // 3. Định dạng văn bản & Render công thức toán học (KaTeX)
+      function escapeHtml(str) {
+        var p = document.createElement('p');
+        p.textContent = str;
+        return p.innerHTML;
+      }
+
+      function formatMessageBody(rawText, isAssistant) {
+        var escaped = escapeHtml(rawText);
+        if (isAssistant) {
+          escaped = escaped.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+          escaped = escaped.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        }
+        var lines = escaped.split('\n');
+        var html = '';
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+          if (!line) continue;
+          if (isAssistant && (/^<strong>\d+\./.test(line) || /^\d+\./.test(line))) {
+            html += '<p style="margin-top:10px;margin-bottom:4px;">' + line + '</p>';
+          } else if (isAssistant && line.indexOf('•') === 0) {
+            html += '<p style="padding-left:14px;margin-bottom:5px;">' + line + '</p>';
+          } else {
+            html += '<p>' + line + '</p>';
+          }
+        }
+        return html;
+      }
+
+      function renderMathInBubble(element) {
+        if (element && typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(element, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function renderMessage(role, text, time, save) {
+        var msgTime = time || new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        var author = role === 'user' ? 'Bạn' : 'Chuyên viên hỗ trợ SAFE NET';
+
+        var speakBtn = role === 'assistant'
+          ? '<div><button type="button" class="btn-speak" aria-label="Nghe phản hồi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>Nghe phản hồi</span></button></div>'
+          : '';
+
+        var article = document.createElement('article');
+        article.className = 'msg msg--' + role;
+        article.innerHTML =
+          '<div class="msg__meta"><span>' + author + '</span><time>' + msgTime + '</time></div>' +
+          '<div class="msg__bubble">' + formatMessageBody(text, role === 'assistant') + '</div>' + speakBtn;
+
+        stream.appendChild(article);
+        renderMathInBubble(article.querySelector('.msg__bubble'));
+        stream.scrollTop = stream.scrollHeight;
+
+        if (save) {
+          var history = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '[]');
+          history.push({ role: role, text: text, time: msgTime });
+          localStorage.setItem(STORAGE_HISTORY, JSON.stringify(history));
+        }
+        if (role === 'assistant' && autoRead) speakText(text);
+      }
+      // 4. [ĐIỂM MÓC LOGIC PHÍA SAU] Thay thế hàm này bằng fetch('/api/chat', ...) của dự án
+      function onSendMessageToBackend(userMessage, historyList, fileName, fileContent) {
+        return new Promise(function (resolve) {
+          setTimeout(function () {
+            resolve(
+              'Mình đã tiếp nhận nội dung của bạn. Giao diện hiện hỗ trợ hiển thị chuẩn công thức toán như $x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}$.\n\n' +
+              '**1. Hướng dẫn nối API phía sau:**\n' +
+              '• Bạn chỉ cần thay thế nội dung hàm onSendMessageToBackend bằng lệnh fetch gọi tới /api/chat của dự án.'
+            );
+          }, 500);
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var rawText = input.value.trim();
+        if (!rawText && !currentFile) return;
+
+        var display = currentFile ? rawText + '\n[Tài liệu đính kèm: ' + currentFile.name + ']' : rawText;
+        renderMessage('user', display, null, true);
+
+        var fName = currentFile ? currentFile.name : '';
+        var fText = currentFileText;
+        var historyList = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '[]').slice(-10);
+
+        input.value = '';
+        clearFile();
+        syncInput();
+
+        var typing = document.createElement('article');
+        typing.className = 'msg msg--assistant';
+        typing.innerHTML = '<div class="msg__meta"><span>Chuyên viên hỗ trợ SAFE NET</span></div><div class="msg__bubble"><p>Đang xử lý nội dung...</p></div>';
+        stream.appendChild(typing);
+        stream.scrollTop = stream.scrollHeight;
+
+        onSendMessageToBackend(rawText, historyList, fName, fText)
+          .then(function (reply) {
+            typing.remove();
+            renderMessage('assistant', reply, null, true);
+          })
+          .catch(function (err) {
+            typing.remove();
+            renderMessage('assistant', 'Có lỗi xảy ra khi xử lý: ' + err.message, null, true);
+          });
+      });
+
       // 5. Đọc văn bản (TTS) & Thu âm (STT)
       function speakText(text) {
         if (!('speechSynthesis' in window)) return;
@@ -403,102 +629,66 @@
         utter.rate = 0.96;
         window.speechSynthesis.speak(utter);
       }
+      btnTts.addEventListener('click', function () {
+        autoRead = !autoRead;
+        btnTts.setAttribute('aria-pressed', String(autoRead));
+        ttsLabel.textContent = autoRead ? 'Đọc phản hồi: Bật' : 'Đọc phản hồi: Tắt';
+        if (!autoRead && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
 
-      if (btnTts) {
-        btnTts.addEventListener('click', function () {
-          autoRead = !autoRead;
-          btnTts.setAttribute('aria-pressed', String(autoRead));
-          if (ttsLabel) ttsLabel.textContent = autoRead ? 'Đọc phản hồi: Bật' : 'Đọc phản hồi: Tắt';
-          if (!autoRead && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-        });
-      }
-
-      if (stream) {
-        stream.addEventListener('click', function (e) {
-          var btn = e.target.closest('.btn-speak');
-          if (!btn) return;
-          var bubble = btn.closest('.msg').querySelector('.msg__bubble');
-          if (bubble) speakText(bubble.innerText);
-        });
-      }
+      stream.addEventListener('click', function (e) {
+        var btn = e.target.closest('.btn-speak');
+        if (!btn) return;
+        var bubble = btn.closest('.msg').querySelector('.msg__bubble');
+        if (bubble) speakText(bubble.innerText);
+      });
 
       var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SpeechRec && btnMic) {
+      if (SpeechRec) {
         var rec = new SpeechRec();
         var isRec = false;
         rec.lang = 'vi-VN';
-        rec.onstart = function () {
-          isRec = true;
-          btnMic.classList.add('is-recording');
-          if (voiceHint) voiceHint.textContent = 'Đang nghe giọng nói...';
-        };
+        rec.onstart = function () { isRec = true; btnMic.classList.add('is-recording'); voiceHint.textContent = 'Đang nghe giọng nói...'; };
         rec.onresult = function (e) {
-          var transcript = e.results[0][0].transcript;
-          input.value = input.value ? input.value + ' ' + transcript : transcript;
+          input.value = input.value ? input.value + ' ' + e.results[0][0].transcript : e.results[0][0].transcript;
           syncInput();
-        };
-        rec.onerror = function () {
-          if (voiceHint) voiceHint.textContent = 'Không thể thu âm, vui lòng kiểm tra micro.';
         };
         rec.onend = function () {
-          isRec = false;
-          btnMic.classList.remove('is-recording');
-          if (voiceHint) voiceHint.textContent = 'Không nhập mật khẩu hoặc thông tin nhạy cảm.';
+          isRec = false; btnMic.classList.remove('is-recording');
+          voiceHint.textContent = 'Không nhập mật khẩu hoặc thông tin nhạy cảm.';
         };
-        btnMic.addEventListener('click', function () {
-          if (isRec) rec.stop();
-          else rec.start();
-        });
+        btnMic.addEventListener('click', function () { isRec ? rec.stop() : rec.start(); });
       }
 
-      // 6. Đính kèm tệp
+      // 6. Đính kèm tệp & Lịch sử trò chuyện
       function clearFile() {
-        currentFile = null;
-        currentFileText = '';
-        if (inputFile) inputFile.value = '';
-        if (filePreview) filePreview.hidden = true;
+        currentFile = null; currentFileText = ''; inputFile.value = ''; filePreview.hidden = true;
       }
-
-      if (btnAttach && inputFile) {
-        btnAttach.addEventListener('click', function () { inputFile.click(); });
-        inputFile.addEventListener('change', function () {
-          if (inputFile.files.length > 0) {
-            currentFile = inputFile.files[0];
-            if (fileNameEl) fileNameEl.textContent = 'Đã chọn tài liệu: ' + currentFile.name;
-            if (filePreview) filePreview.hidden = false;
-            if (currentFile.name.toLowerCase().endsWith('.txt')) {
-              var r = new FileReader();
-              r.onload = function (ev) { currentFileText = ev.target.result || ''; };
-              r.readAsText(currentFile, 'UTF-8');
-            }
-            syncInput();
+      btnAttach.addEventListener('click', function () { inputFile.click(); });
+      inputFile.addEventListener('change', function () {
+        if (inputFile.files.length > 0) {
+          currentFile = inputFile.files[0];
+          fileNameEl.textContent = 'Đã chọn tài liệu: ' + currentFile.name;
+          filePreview.hidden = false;
+          if (currentFile.name.toLowerCase().endsWith('.txt')) {
+            var r = new FileReader();
+            r.onload = function (ev) { currentFileText = ev.target.result || ''; };
+            r.readAsText(currentFile, 'UTF-8');
           }
-        });
-      }
-
-      if (btnClearFile) {
-        btnClearFile.addEventListener('click', function () {
-          clearFile();
           syncInput();
-        });
-      }
+        }
+      });
+      btnClearFile.addEventListener('click', function () { clearFile(); syncInput(); });
 
-      // 7. Khôi phục lịch sử & Làm mới cuộc trò chuyện
       var saved = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '[]');
-      for (var k = 0; k < saved.length; k++) {
-        renderMessage(saved[k].role, saved[k].text, saved[k].time, false);
-      }
+      for (var k = 0; k < saved.length; k++) renderMessage(saved[k].role, saved[k].text, saved[k].time, false);
 
-      if (btnNewChat && stream) {
-        btnNewChat.addEventListener('click', function () {
-          localStorage.removeItem(STORAGE_HISTORY);
-          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-          var msgs = stream.querySelectorAll('.msg');
-          for (var m = 1; m < msgs.length; m++) {
-            msgs[m].remove();
-          }
-        });
-      }
+      btnNewChat.addEventListener('click', function () {
+        localStorage.removeItem(STORAGE_HISTORY);
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        var msgs = stream.querySelectorAll('.msg');
+        for (var m = 1; m < msgs.length; m++) msgs[m].remove();
+      });
     });
   </script>
 </body>
