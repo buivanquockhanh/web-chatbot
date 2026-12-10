@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFE NET 3A | Hệ thống hỗ trợ an toàn số cho học sinh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef2ff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
+  --secondary: #059669;
+  --secondary-light: #ecfdf5;
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-light: #fff7ed;
+  --border: #e2e8f0;
+  --shadow-sm: 0 4px 12px rgba(37, 99, 235, 0.05);
+  --shadow-md: 0 14px 34px rgba(37, 99, 235, 0.09);
+  --shadow-lg: 0 24px 54px rgba(15, 23, 42, 0.16);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%, #f0fdf4 100%);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+button, textarea, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+/* Icons */
+.icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.icon-sm { width: 16px; height: 16px; }
+.icon-lg { width: 24px; height: 24px; }
+
+/* Navigation */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 42px; height: 42px; border-radius: 13px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+.brand strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.brand small { display: block; color: var(--subtle); font-size: 12.5px; font-weight: 500; }
+
+.nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn {
+  border: 1px solid transparent; border-radius: 999px;
+  padding: 10px 18px; font-size: 13.5px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28); }
+.btn-primary:hover { box-shadow: 0 6px 18px rgba(37, 99, 235, 0.36); }
+.btn-live { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3); }
+.btn-live:hover { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4); }
+.btn-accent { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(249, 115, 22, 0.28); }
+.btn-accent:hover { background: var(--accent-hover); }
+.btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+.btn-outline:hover { background: var(--primary-light); border-color: var(--primary-border); color: var(--primary); }
+.btn-soft { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+
+/* Main Container */
+main { max-width: 1200px; margin: 0 auto; padding: 34px 24px 64px; }
+
+/* Hero Section */
+.hero {
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: 26px;
+  margin-bottom: 34px; align-items: stretch;
+}
+.hero-main {
+  background: var(--surface); border: 1px solid var(--primary-border);
+  border-radius: var(--radius-xl); padding: 36px;
+  box-shadow: var(--shadow-md); display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+.hero-main::after {
+  content: ""; position: absolute; top: -60px; right: -60px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
+  color: var(--primary); text-transform: uppercase;
+  background: var(--primary-light); padding: 6px 13px; border-radius: 999px;
+  width: fit-content;
+}
+h1 {
+  font-size: clamp(30px, 3.8vw, 44px); line-height: 1.16;
+  margin: 18px 0 16px; color: var(--ink); letter-spacing: -0.03em; font-weight: 800;
+}
+h1 span {
+  background: linear-gradient(135deg, #2563eb, #059669);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-main p { color: var(--muted); font-size: 15.5px; margin: 0 0 24px; max-width: 560px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Fixed 3A Pillars Card */
+.hero-rail {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); padding: 28px;
+  box-shadow: var(--shadow-md);
+}
+.hero-rail h2 { font-size: 19px; margin: 0 0 4px; color: var(--ink); font-weight: 800; }
+.hero-rail .sub { font-size: 13.5px; color: var(--subtle); margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.rung {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 12px; border-radius: var(--radius-md); transition: 0.2s;
+}
+.rung:hover { background: var(--primary-light); }
+.rung-badge {
+  width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: #ffffff !important;
+  letter-spacing: 0.02em;
+}
+.rung:nth-of-type(1) .rung-badge { background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28); }
+.rung:nth-of-type(2) .rung-badge { background: linear-gradient(135deg, #2563eb, #3b82f6); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28); }
+.rung:nth-of-type(3) .rung-badge { background: linear-gradient(135deg, #f97316, #fb923c); box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28); }
+.rung-content { flex: 1; min-width: 0; }
+.rung-content b { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 3px; font-weight: 800; }
+.rung-desc { font-size: 13px; color: var(--muted); line-height: 1.5; display: block; }
+
+/* Interactive Workspace */
+.workspace {
+  display: grid; grid-template-columns: 1fr 330px; gap: 24px;
+  margin-bottom: 36px; align-items: start;
+}
+
+/* Chat Shell */
+.chat-shell {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-md);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.chat-head {
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(90deg, #ffffff 0%, #eff6ff 100%);
+}
+.chat-title { display: flex; align-items: center; gap: 12px; }
+.bot-avatar {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+}
+.head-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--secondary); font-size: 12px; font-weight: 700;
+  background: var(--secondary-light); border-radius: 999px; padding: 6px 12px;
+}
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
+
+/* Mode Switcher Bar */
+.mode-bar {
+  padding: 10px 24px; background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.mode-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.mode-tab {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  padding: 6px 13px; border-radius: 9px; font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+}
+.mode-tab.active { background: var(--surface); color: var(--primary); border-color: var(--primary-border); box-shadow: var(--shadow-sm); }
+.mode-tab.live-trigger { background: var(--secondary-light); color: var(--secondary); border-color: #a7f3d0; }
+.mode-tab.live-trigger:hover { background: var(--secondary); color: #fff; }
+
+/* Attachment Strip */
+.attachment-bar {
+  padding: 8px 24px; background: #ffffff; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px;
+}
+.attach-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.attach-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 600; color: var(--ink); cursor: pointer;
+  background: var(--bg); border: 1px solid var(--border);
+  padding: 5px 12px; border-radius: 8px; font-size: 12.5px; transition: 0.15s;
+}
+.attach-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+#fileInput, #imageInput { display: none; }
+#fileStatus { font-weight: 600; color: var(--subtle); font-size: 12.5px; }
+
+/* Image Preview Box */
+.img-preview-strip {
+  display: none; padding: 10px 24px; background: var(--primary-light);
+  border-bottom: 1px solid var(--primary-border); align-items: center; justify-content: space-between;
+}
+.img-preview-strip.active { display: flex; }
+.img-preview-info { display: flex; align-items: center; gap: 12px; }
+.img-preview-info img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--primary-border); }
+
+/* Messages Area */
+.messages {
+  height: 52vh; min-height: 410px; overflow-y: auto;
+  padding: 24px; background: #f8fafc;
+}
+.welcome { max-width: 630px; margin: 10px auto; text-align: center; }
+.welcome h2 { font-size: 22px; margin: 0 0 8px; color: var(--ink); font-weight: 800; }
+.welcome p { font-size: 14px; color: var(--muted); margin: 0 0 20px; }
+
+.scenario-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; text-align: left;
+}
+.scenario-btn {
+  border: 1px solid var(--border); background: var(--surface);
+  border-radius: var(--radius-md); padding: 12px 14px;
+  transition: 0.15s; display: flex; flex-direction: column; gap: 3px;
+}
+.scenario-btn:hover { border-color: var(--primary); background: var(--primary-light); transform: translateY(-1px); }
+.scenario-btn strong { font-size: 13px; color: var(--ink); }
+.scenario-btn span { font-size: 12px; color: var(--subtle); }
+
+.msg-row { display: flex; margin: 16px 0; gap: 12px; align-items: flex-end; }
+.msg-row.user { justify-content: flex-end; }
+.msg-avatar {
+  width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800;
+}
+.bubble {
+  max-width: 82%; padding: 14px 18px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 15px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere;
+  box-shadow: var(--shadow-sm);
+}
+.bubble strong { color: var(--primary); font-weight: 700; }
+.user .bubble {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-color: transparent;
+  border-bottom-right-radius: 4px;
+}
+.assistant .bubble { border-bottom-left-radius: 4px; }
+.user .bubble strong { color: #fff; }
+.msg-footer { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+.user .msg-footer { justify-content: flex-end; }
+.msg-time { font-size: 11px; color: var(--subtle); }
+.speak-mini-btn {
+  border: 0; background: transparent; color: var(--primary);
+  font-size: 11.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.speak-mini-btn:hover { background: var(--primary-light); }
+
+/* Composer */
+.composer { border-top: 1px solid var(--border); padding: 14px 20px; background: var(--surface); }
+.composer-wrap {
+  display: flex; align-items: flex-end; gap: 8px;
+  border: 1.5px solid var(--border); background: var(--bg);
+  border-radius: 16px; padding: 8px 10px 8px 14px; transition: border-color 0.2s;
+}
+.composer-wrap:focus-within { border-color: var(--primary); background: var(--surface); }
+#messageInput {
+  width: 100%; border: 0; outline: 0; resize: none;
+  min-height: 38px; max-height: 130px; background: transparent;
+  font-size: 14.5px; padding: 7px 0; color: var(--ink);
+}
+.icon-btn {
+  width: 38px; height: 38px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted);
+  display: flex; align-items: center; justify-content: center; transition: 0.15s; flex-shrink: 0;
+}
+.icon-btn:hover { background: var(--primary-light); color: var(--primary); }
+.icon-btn.recording { background: #fee2e2; color: #dc2626; animation: pulse 1.2s infinite; }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+.send {
+  width: 40px; height: 40px; border: 0; border-radius: 11px;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.15s;
+}
+.send:hover:not(:disabled) { background: var(--primary-hover); }
+.send:disabled { opacity: 0.45; cursor: not-allowed; }
+.composer-note { display: flex; justify-content: space-between; padding-top: 8px; color: var(--subtle); font-size: 12px; }
+
+/* Side Panel */
+.side-panel { display: grid; gap: 18px; }
+.tool-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm);
+}
+.tool-card h3 { font-size: 15.5px; margin: 0 0 6px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.tool-card p { font-size: 13px; color: var(--muted); margin: 0 0 14px; line-height: 1.55; }
+
+.starter-list { display: grid; gap: 8px; }
+.starter-item {
+  width: 100%; text-align: left; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; font-size: 12.5px; color: var(--ink); font-weight: 600;
+  transition: 0.15s;
+}
+.starter-item:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+
+/* LIVE VOICE BOT OVERLAY MODAL */
+.live-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: radial-gradient(circle at 50% 20%, #1e3a8a 0%, #0f172a 75%);
+  color: #ffffff; display: none; flex-direction: column; justify-content: space-between;
+  padding: 24px; overflow-y: auto;
+}
+.live-overlay.show { display: flex; }
+
+.live-top {
+  max-width: 900px; width: 100%; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.live-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+}
+.live-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulse 1.2s infinite; }
+
+.live-stage {
+  max-width: 680px; width: 100%; margin: auto; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 20px 0;
+}
+
+/* Animated Robot Avatar */
+.bot-orb-wrap {
+  position: relative; width: 180px; height: 180px;
+  display: flex; align-items: center; justify-content: center;
+}
+.bot-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  transition: transform 0.3s ease;
+}
+.bot-ring-2 {
+  position: absolute; inset: -16px; border-radius: 50%;
+  border: 1.5px dashed rgba(16, 185, 129, 0.3);
+}
+.live-overlay.listening .bot-ring {
+  border-color: #f97316; animation: ripple 1.4s infinite ease-out;
+}
+.live-overlay.speaking .bot-ring {
+  border-color: #10b981; animation: ripple 1s infinite ease-out;
+}
+@keyframes ripple {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.32); opacity: 0; }
+}
+
+.bot-face {
+  width: 136px; height: 136px; border-radius: 36px;
+  background: linear-gradient(145deg, #2563eb, #0ea5e9);
+  box-shadow: 0 18px 40px rgba(14, 165, 233, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.4);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  position: relative; z-index: 2;
+}
+.bot-eyes { display: flex; gap: 24px; }
+.bot-eye {
+  width: 16px; height: 22px; border-radius: 999px; background: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+  animation: blink 4s infinite;
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+.bot-mouth {
+  width: 34px; height: 8px; border-radius: 999px; background: #bae6fd;
+  transition: all 0.15s ease;
+}
+.live-overlay.speaking .bot-mouth {
+  height: 18px; width: 28px; border-radius: 50%; background: #ffffff;
+  animation: talk 0.35s infinite alternate;
+}
+.live-overlay.listening .bot-mouth {
+  width: 18px; height: 18px; border-radius: 50%; background: #fed7aa;
+}
+@keyframes talk {
+  0% { transform: scaleY(0.45); }
+  100% { transform: scaleY(1.15); }
+}
+
+.live-status-text { font-size: 20px; font-weight: 800; color: #f8fafc; margin: 0; }
+.live-transcript-box {
+  width: 100%; background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 18px;
+  padding: 18px 22px; min-height: 110px; max-height: 210px; overflow-y: auto;
+  text-align: left; font-size: 15px; line-height: 1.65; color: #e2e8f0;
+}
+.live-transcript-box .user-line { color: #93c5fd; font-weight: 600; margin-bottom: 8px; }
+.live-transcript-box .bot-line { color: #ffffff; }
+
+.live-controls {
+  display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+}
+.live-mic-btn {
+  width: 68px; height: 68px; border-radius: 50%; border: 0;
+  background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.45); transition: 0.2s;
+}
+.live-mic-btn:hover { transform: scale(1.06); }
+.live-mic-btn.active {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  box-shadow: 0 10px 28px rgba(249, 115, 22, 0.5);
+}
+
+/* Support & Emergency Section */
+.support-section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); padding: 32px; margin-bottom: 32px;
+  box-shadow: var(--shadow-sm);
+}
+.section-head { margin-bottom: 24px; }
+.section-head h2 { font-size: 24px; margin: 8px 0 6px; font-weight: 800; letter-spacing: -0.02em; }
+.section-head p { font-size: 14.5px; color: var(--muted); margin: 0; }
+
+.support-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.support-card {
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 22px; background: var(--bg); display: flex; flex-direction: column; justify-content: space-between;
+}
+.support-card.urgent { background: var(--accent-light); border-color: #fed7aa; }
+.support-card h3 { font-size: 16.5px; margin: 0 0 8px; font-weight: 800; color: var(--ink); }
+.support-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+
+.hotline-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.hotline-pill {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 6px; color: var(--ink);
+}
+.hotline-pill strong { color: var(--accent); font-size: 14px; }
+
+/* Resources Grid */
+.resources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+.resource {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.resource b { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--ink); margin-bottom: 8px; }
+.resource p { font-size: 13.5px; color: var(--muted); margin: 0 0 16px; }
+
+/* Privacy Banner */
+.privacy-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md); padding: 16px 20px;
+  font-size: 13.5px; color: var(--muted); display: flex; gap: 14px; align-items: flex-start;
+}
+
+/* Footer */
+footer {
+  background: #0f172a; color: #cbd5e1; margin-top: 48px; padding: 44px 24px 28px;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+  padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.footer-bottom {
+  max-width: 1200px; margin: 20px auto 0;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  font-size: 13px; color: #94a3b8;
+}
+
+/* Modals */
+.modal-backdrop, .rules-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(5px);
+  display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+}
+.modal-backdrop.show, .rules-backdrop.show { display: flex; }
+
+.rules-box {
+  max-width: 760px; width: 100%; max-height: 88vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); padding: 28px; box-shadow: var(--shadow-lg);
+}
+
+/* Handbook Modal */
+.hb-modal {
+  max-width: 980px; width: 100%; height: 90vh;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.hb-top {
+  padding: 20px 28px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  background: var(--surface); flex-shrink: 0;
+}
+.hb-top h2 { margin: 4px 0 0; font-size: 20px; font-weight: 800; color: var(--ink); }
+.hb-nav-strip {
+  padding: 10px 28px; background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 8px; overflow-x: auto; flex-shrink: 0;
+}
+.hb-nav-pill {
+  white-space: nowrap; border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); padding: 6px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; transition: 0.15s;
+}
+.hb-nav-pill:hover, .hb-nav-pill.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+.hb-body { padding: 28px 32px; overflow-y: auto; flex: 1; scroll-behavior: smooth; }
+.hb-chapter { margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+.hb-chapter:last-child { border-bottom: 0; margin-bottom: 0; }
+.hb-chap-tag {
+  display: inline-block; background: var(--primary-light); color: var(--primary);
+  font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 6px;
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
+}
+.hb-chapter h3 { font-size: 21px; margin: 0 0 14px; color: var(--ink); font-weight: 800; }
+.hb-chapter h4 { font-size: 16px; margin: 20px 0 10px; color: var(--primary); font-weight: 800; }
+.hb-chapter p { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+.hb-chapter ul { margin: 0 0 14px; padding-left: 20px; font-size: 14px; color: var(--muted); display: grid; gap: 8px; }
+.hb-chapter li strong { color: var(--ink); }
+
+.hb-callout {
+  background: var(--primary-light); border-left: 4px solid var(--primary);
+  padding: 14px 18px; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 16px 0; font-size: 14px; color: var(--ink);
+}
+.hb-callout.warn { background: var(--accent-light); border-left-color: var(--accent); }
+
+.hb-table-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.hb-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+.hb-table th { background: var(--bg); color: var(--ink); font-weight: 700; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+.hb-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+.hb-table tr:last-child td { border-bottom: 0; }
+.hb-table td strong { color: var(--ink); }
+
+.hb-case {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 14px;
+}
+.hb-case h5 { margin: 0 0 8px; font-size: 15px; color: var(--ink); font-weight: 800; }
+.hb-case p { margin: 0 0 8px; font-size: 13.5px; }
+.hb-case p:last-child { margin-bottom: 0; }
+
+.hb-checklist {
+  display: grid; gap: 8px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 16px 18px;
+}
+.hb-check-item {
+  display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--ink); cursor: pointer;
+}
+.hb-check-item input { margin-top: 4px; accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+
+.hb-footer {
+  padding: 14px 28px; border-top: 1px solid var(--border);
+  background: var(--bg); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+}
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
+}
+.modal-header h2 { margin: 6px 0 0; font-size: 22px; font-weight: 800; }
+
+.rules-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.rule-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; font-size: 13px; color: var(--muted); }
+.rule-item b { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 3px; }
+.rules-quote { background: var(--primary); color: #fff; text-align: center; padding: 14px; border-radius: var(--radius-md); font-weight: 700; font-size: 14.5px; }
+
+@media (max-width: 960px) {
+  .hero, .workspace, .support-grid, .resources, .rules-list, .scenario-grid { grid-template-columns: 1fr; }
+  .hb-modal { height: 94vh; }
+  .hb-body { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Modal Quy Tắc Ứng Xử Văn Minh -->
+<div class="rules-backdrop show" id="welcomeRulesModal" role="dialog" aria-modal="true">
+  <div class="rules-box">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">Quy tắc cộng đồng · SAFE NET 3A</span>
+        <h2>Ứng xử văn minh trên không gian mạng</h2>
+      </div>
+      <button type="button" class="btn btn-outline" id="closeRulesBtn" onclick="closeRulesModal()">Đóng</button>
+    </div>
+    <div class="rules-list">
+      <div class="rule-item"><b>1. Ngôn từ chuẩn mực, lịch sự</b>Sử dụng tiếng Việt rõ ràng; không công kích, miệt thị hay xúc phạm danh dự người khác.</div>
+      <div class="rule-item"><b>2. Suy nghĩ kỹ trước khi tương tác</b>Giữ bình tĩnh trước các vấn đề tranh cãi; không hùa theo đám đông hay bình luận theo cảm xúc nhất thời.</div>
+      <div class="rule-item"><b>3. Kiểm chứng thông tin</b>Chỉ chia sẻ nguồn tin xác thực; không tiếp tay lan truyền tin giả hoặc nội dung giật gân.</div>
+      <div class="rule-item"><b>4. Tôn trọng sự khác biệt</b>Lắng nghe và phản biện xây dựng bằng lý lẽ khách quan, không kỳ thị ngoại hình hay vùng miền.</div>
+      <div class="rule-item"><b>5. Bảo vệ quyền riêng tư</b>Không tự ý đăng tải hình ảnh, tin nhắn, thông tin cá nhân của người khác khi chưa được phép.</div>
+      <div class="rule-item"><b>6. Tôn trọng bản quyền số</b>Luôn ghi rõ nguồn gốc, tên tác giả khi trích dẫn bài viết hoặc sản phẩm sáng tạo.</div>
+      <div class="rule-item"><b>7. Nói không với bắt nạt trực tuyến</b>Không tham gia công kích, tẩy chay; chủ động báo cáo nội dung độc hại và bảo vệ người bị hại.</div>
+      <div class="rule-item"><b>8. Lan tỏa giá trị tích cực</b>Chia sẻ kiến thức hữu ích, câu chuyện nhân văn và cân bằng thời gian sử dụng mạng xã hội.</div>
+    </div>
+    <div class="rules-quote">“Không gian mạng là ảo – Trách nhiệm và sự tử tế là thật.”</div>
+  </div>
+</div>
+
+<!-- LIVE VOICE INTERACTION OVERLAY -->
+<div class="live-overlay" id="liveVoiceOverlay">
+  <div class="live-top">
+    <div class="live-badge"><span class="live-badge-dot"></span>Trò chuyện trực tiếp bằng giọng nói · SAFE NET AI</div>
+    <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25)" onclick="closeLiveVoice()">Thoát chế độ nói</button>
+  </div>
+
+  <div class="live-stage">
+    <div class="bot-orb-wrap">
+      <div class="bot-ring-2"></div>
+      <div class="bot-ring"></div>
+      <div class="bot-face">
+        <div class="bot-eyes">
+          <div class="bot-eye"></div>
+          <div class="bot-eye"></div>
+        </div>
+        <div class="bot-mouth"></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="live-status-text" id="liveStatusText">Nhấn nút Micro bên dưới để bắt đầu nói</p>
+      <p style="font-size:13.5px;color:#94a3b8;margin:4px 0 0">Trợ lý AI sẽ lắng nghe và phản hồi bằng giọng nói ngắn gọn, rõ ràng.</p>
+    </div>
+
+    <div class="live-transcript-box" id="liveTranscript">
+      <div class="bot-line"><strong>SAFE NET AI:</strong> Chào bạn, mình đang ở chế độ trò chuyện trực tiếp. Hãy bấm nút micro và kể cho mình nghe chuyện bạn đang gặp phải nhé.</div>
+    </div>
+
+    <div class="live-controls">
+      <button type="button" class="live-mic-btn" id="liveMicTrigger" onclick="toggleLiveSpeech()" title="Bấm để nói hoặc dừng">
+        <svg class="icon-lg" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+      <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25)" onclick="stopBotSpeech()">Dừng giọng đọc</button>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-size:12.5px;color:#94a3b8">
+    Cuộc trò chuyện được đồng bộ tự động vào khung chat chính · Hoàn toàn ẩn danh
+  </div>
+</div>
+
+<!-- Top Navigation -->
+<header class="topbar">
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo">
+        <svg class="icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <strong>SAFE NET 3A</strong>
+        <small>Không gian hỗ trợ an toàn số cho học sinh</small>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="btn btn-live" onclick="openLiveVoice()">
+        <svg class="icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        Trò chuyện trực tiếp (Giọng nói)
+      </button>
+      <button type="button" class="btn btn-outline" onclick="openHandbook()">
+        <svg class="icon-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Cẩm nang 3A
+      </button>
+      <button type="button" class="btn btn-primary" id="newChatTop">
+        <svg class="icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Hội thoại mới
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-main">
+      <div>
+        <span class="eyebrow">Hệ thống hỗ trợ thích ứng</span>
+        <h1>Mỗi câu chuyện, một hướng hỗ trợ <span>an toàn</span>.</h1>
+        <p>Chia sẻ ẩn danh qua tin nhắn, ảnh chụp màn hình hoặc trò chuyện trực tiếp bằng giọng nói. Trợ lý AI phản hồi ngắn gọn, đúng trọng tâm giúp bạn nhận diện nguy cơ và xử lý kịp thời.</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-live" onclick="openLiveVoice()">
+          <svg class="icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          Nói chuyện trực tiếp với AI
+        </button>
+        <a href="#chat" class="btn btn-primary">Nhắn tin tư vấn</a>
+        <button type="button" class="btn btn-soft" onclick="startSimulationMode()">Luyện tập tình huống</button>
+      </div>
+    </div>
+
+    <aside class="hero-rail">
+      <h2>Mô hình 3 trụ cột 3A</h2>
+      <p class="sub">Quy trình đồng hành từ nhận thức đến hành động thực tế.</p>
+      <div class="rung">
+        <div class="rung-badge">A1</div>
+        <div class="rung-content">
+          <b>Awareness · Nhận diện</b>
+          <span class="rung-desc">Nhận diện 10 hình thức bắt nạt mạng, phân biệt ranh giới đỏ với mâu thuẫn thông thường và bảo vệ dữ liệu cá nhân.</span>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="rung-badge">A2</div>
+        <div class="rung-content">
+          <b>Action · Hành động</b>
+          <span class="rung-desc">Thực hành quy trình 5 bước ứng phó khẩn cấp, lưu bằng chứng số hợp lệ và rèn kỹ năng qua tình huống mô phỏng.</span>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="rung-badge">A3</div>
+        <div class="rung-content">
+          <b>Assistance · Hỗ trợ</b>
+          <span class="rung-desc">Trò chuyện giọng nói trực tiếp cùng AI, chia sẻ ẩn danh tại Trạm Lắng Nghe và kết nối tổng đài 111.</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Main Interactive Workspace -->
+  <section class="workspace" id="chat">
+    <div class="chat-shell">
+      <div class="chat-head">
+        <div class="chat-title">
+          <div class="bot-avatar">3A</div>
+          <div>
+            <strong style="display:block;font-size:15.5px">Trợ lý AI SAFE NET</strong>
+            <small style="color:var(--subtle);font-size:12.5px">Phản hồi ngắn gọn, trọng tâm · Bảo mật danh tính tuyệt đối</small>
+          </div>
+        </div>
+        <div class="head-controls">
+          <button type="button" class="btn btn-live" style="padding:7px 14px;font-size:12.5px" onclick="openLiveVoice()">
+            <svg class="icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            Tương tác giọng nói
+          </button>
+          <span class="status-pill"><span class="status-dot"></span>Sẵn sàng</span>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="mode-bar">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="tabConsult" onclick="switchMode('consult')">Tư vấn &amp; Nhận diện</button>
+          <button type="button" class="mode-tab" id="tabSimulate" onclick="switchMode('simulate')">Mô phỏng tình huống</button>
+          <button type="button" class="mode-tab live-trigger" onclick="openLiveVoice()">Mở Chatbot Giọng nói</button>
+        </div>
+        <span style="font-size:12px;color:var(--subtle)" id="modeHint">Chế độ giải đáp nhanh &amp; trọng tâm</span>
+      </div>
+
+      <!-- Attachment Bar -->
+      <div class="attachment-bar">
+        <div class="attach-actions">
+          <label for="fileInput" class="attach-btn">
+            <svg class="icon-sm" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            Tài liệu (PDF, DOCX, TXT)
+          </label>
+          <label for="imageInput" class="attach-btn">
+            <svg class="icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Ảnh chụp màn hình
+          </label>
+        </div>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.txt">
+        <input type="file" id="imageInput" accept="image/*">
+        <span id="fileStatus">Chưa đính kèm tệp</span>
+      </div>
+
+      <!-- Image Preview Strip -->
+      <div class="img-preview-strip" id="imgPreviewStrip">
+        <div class="img-preview-info">
+          <img id="imgPreviewThumb" src="" alt="Ảnh đính kèm">
+          <div>
+            <strong style="font-size:13px;display:block;color:var(--primary)" id="imgPreviewName">screenshot.png</strong>
+            <small style="font-size:12px;color:var(--muted)">Đã đính kèm ảnh chụp màn hình để phân tích ngữ cảnh</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:12px" onclick="clearImageAttachment()">Gỡ ảnh</button>
+      </div>
+
+      <!-- Chat Messages -->
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <h2>Bạn đang gặp chuyện gì trên mạng?</h2>
+          <p>Chọn nhanh tình huống bên dưới, nhập câu hỏi hoặc bấm <strong>Tương tác giọng nói</strong> để nói chuyện trực tiếp với AI.</p>
+          <div class="scenario-grid" id="suggestions"></div>
+        </div>
+      </div>
+
+      <!-- Message Composer -->
+      <form class="composer" id="chatForm">
+        <div class="composer-wrap">
+          <button type="button" class="icon-btn" id="micBtn" title="Nhập liệu nhanh bằng giọng nói">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Nhập câu hỏi ngắn gọn hoặc mô tả tình huống của bạn..."></textarea>
+          <button class="send" id="sendBtn" type="submit" title="Gửi tin nhắn">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <div class="composer-note">
+          <span>Ẩn danh hoàn toàn · Trả lời súc tích, dễ hiểu.</span>
+          <span id="counter">0/4000</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Side Panel -->
+    <aside class="side-panel">
+      <div class="tool-card" style="background:linear-gradient(145deg,#ecfdf5,#ffffff);border-color:#a7f3d0">
+        <h3>
+          <svg class="icon-sm" style="color:var(--secondary)" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          Trò chuyện trực tiếp 1-1
+        </h3>
+        <p>Bật màn hình tương tác trực tiếp để nói chuyện và nghe AI phản hồi bằng giọng nói tiếng Việt.</p>
+        <button type="button" class="btn btn-live" style="width:100%;justify-content:center" onclick="openLiveVoice()">Mở màn hình Chatbot nói</button>
+      </div>
+
+      <div class="tool-card">
+        <h3>
+          <svg class="icon-sm" style="color:var(--primary)" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Mẫu câu mở lời nhờ giúp đỡ
+        </h3>
+        <p>Chọn mẫu câu để AI gợi ý lời nhắn ngắn gọn gửi thầy cô hoặc gia đình:</p>
+        <div class="starter-list">
+          <button type="button" class="starter-item" onclick="useStarter('Viết giúp mình 1 tin nhắn ngắn gọn gửi thầy/cô để nhờ hỗ trợ khi bị công kích trên nhóm chat.')">Nhắn tin chia sẻ với thầy cô</button>
+          <button type="button" class="starter-item" onclick="useStarter('Gợi ý cách mở lời ngắn gọn, bình tĩnh với bố mẹ khi bị người lạ đe dọa trên mạng.')">Mở lời tâm sự cùng gia đình</button>
+          <button type="button" class="starter-item" onclick="useStarter('Cho mình 3 câu nhắn ngắn gọn để động viên bạn thân đang bị tẩy chay trên mạng.')">Cách an ủi bạn bè bị bắt nạt</button>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h3>
+          <svg class="icon-sm" style="color:var(--accent)" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Checklist lưu bằng chứng
+        </h3>
+        <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);display:grid;gap:6px">
+          <li>Chụp toàn màn hình rõ nội dung và ngày giờ.</li>
+          <li>Sao chép đường dẫn (URL) trang cá nhân đối tượng.</li>
+          <li>Quay video màn hình với chuỗi tin nhắn dài.</li>
+          <li>Không xóa tin nhắn gốc, không bình luận đáp trả.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Direct Support Channels -->
+  <section class="support-section" id="nguoi-ho-tro">
+    <div class="section-head">
+      <span class="eyebrow">Kết nối hỗ trợ thực tế</span>
+      <h2>Khi bạn cần một điểm tựa bên ngoài màn hình</h2>
+      <p>Đừng ngần ngại kết nối các kênh hỗ trợ chuyên nghiệp khi sự việc vượt quá tầm kiểm soát.</p>
+    </div>
+
+    <div class="support-grid">
+      <article class="support-card">
+        <div>
+          <h3>Trạm Lắng Nghe ẩn danh</h3>
+          <p>Không gian chia sẻ cảm xúc kín đáo qua bảng tin Padlet để giải tỏa áp lực tâm lý.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="padletBtn">Mở Trạm Lắng Nghe</button>
+      </article>
+
+      <article class="support-card">
+        <div>
+          <h3>Chuyên viên tâm lý &amp; Thầy cô</h3>
+          <p>Trao đổi trực tiếp với giáo viên chủ nhiệm, cán bộ tư vấn tâm lý học đường hoặc người thân đáng tin cậy.</p>
+        </div>
+        <button type="button" class="btn btn-soft" onclick="useStarter('Tóm tắt giúp mình 3 bước chuẩn bị ngắn gọn trước khi gặp thầy cô hoặc chuyên viên tâm lý.')">Chuẩn bị nội dung trao đổi</button>
+      </article>
+
+      <article class="support-card urgent">
+        <div>
+          <h3>Đường dây nóng khẩn cấp</h3>
+          <p>Liên hệ ngay khi có đe dọa tính mạng, tống tiền hoặc phát tán hình ảnh nhạy cảm.</p>
+        </div>
+        <div class="hotline-pills">
+          <a href="tel:111" class="hotline-pill"><strong>111</strong> Bảo vệ trẻ em</a>
+          <a href="tel:113" class="hotline-pill"><strong>113</strong> Công an</a>
+          <a href="tel:115" class="hotline-pill"><strong>115</strong> Y tế</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Bottom Resources -->
+  <section class="resources">
+    <article class="resource">
+      <div>
+        <b>
+          <svg class="icon-sm" style="color:var(--primary)" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Cẩm nang toàn diện SAFE NET 3A
+        </b>
+        <p>Hệ thống 7 chương kiến thức chuyên sâu: 10 hình thức bắt nạt mạng, khung pháp lý VN và quy trình 5 bước ứng phó.</p>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="openHandbook()">Đọc cẩm nang chi tiết</button>
+    </article>
+
+    <article class="resource">
+      <div>
+        <b>
+          <svg class="icon-sm" style="color:var(--primary)" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          DIGITAL SHIELD · Lá chắn số
+        </b>
+        <p>Bộ 10 tình huống tương tác giả định giúp rèn luyện kỹ năng phản ứng an toàn trên môi trường số.</p>
+      </div>
+      <a href="https://bngan5441-tech.github.io/DIGITAL-SHIELD/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Trải nghiệm thực hành</a>
+    </article>
+
+    <article class="resource">
+      <div>
+        <b>
+          <svg class="icon-sm" style="color:var(--primary)" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Xóa lịch sử phiên làm việc
+        </b>
+        <p>Làm mới toàn bộ cuộc trò chuyện trên màn hình để đảm bảo tính riêng tư sau khi sử dụng.</p>
+      </div>
+      <button type="button" class="btn btn-outline" id="newChatCard">Làm mới hội thoại</button>
+    </article>
+  </section>
+
+  <!-- Privacy Notice -->
+  <div class="privacy-box">
+    <svg class="icon" style="color:var(--primary);margin-top:2px" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <div>
+      <strong>Cam kết bảo mật:</strong> SAFE NET 3A không yêu cầu đăng nhập và không thu thập dữ liệu định danh cá nhân. Vui lòng không nhập họ tên thật, địa chỉ, mật khẩu hoặc gửi ảnh nhạy cảm.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#fff;font-size:17px;display:block;margin-bottom:6px">SAFE NET 3A</strong>
+      <span style="font-size:13.5px;color:#94a3b8">Giải pháp AI đồng hành nhận diện và ứng phó bắt nạt trực tuyến dành cho học sinh.</span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="tel:111" class="btn btn-accent">Tổng đài Quốc gia 111</a>
+      <a href="#chat" class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.25)">Quay lại khung chat</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Dự án Khoa học Kỹ thuật SAFE NET 3A</span>
+    <span>Ẩn danh · An toàn · Tôn trọng người dùng</span>
+  </div>
+</footer>
+
+<!-- Modal Cẩm nang Toàn diện 3A (7 Chương + Phụ lục) -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="hb-modal">
+    <div class="hb-top">
+      <div>
+        <span class="eyebrow">Tài liệu hướng dẫn an toàn số &amp; sức khỏe tinh thần</span>
+        <h2>Cẩm nang Nhận diện và Ứng phó với Bắt nạt trên Không gian mạng</h2>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('modalBackdrop').classList.remove('show')">Đóng</button>
+    </div>
+
+    <div class="hb-nav-strip" id="hbNavStrip">
+      <button type="button" class="hb-nav-pill active" onclick="scrollToChapter('hb-intro', this)">Tổng quan</button>
+      <button type="button" class="hb-nav-pill" onclick="scrollToChapter('hb-ch1', this)">Chương 1: Bản chất</button>
+      <button type="button" class="hb-nav-pill" onclick="scrollToChapter('hb-ch2', this)">Chương 2: 10 Hình thức</button>
+      <button type="button" class="hb-nav-pill" onclick="scrollToChapter('hb-ch3', this)">Chương 3: Pháp lý VN</button>
+      <button type="button" class="hb-nav-pill" onclick="scrollToChapter('hb-ch4', this)">Chương 4: 5 Bước ứng phó</button>
+      <button type="button" class="hb-nav-pill" onclick="scrollToChapter('hb-ch5', this)">Chương 5: 5 Tình huống</button>
+      <button type="button" class="hb-nav-pill" onclick="scrollToChapter('hb-ch6', this)">Chương 6: Người bảo vệ</button>
+      <button type="button" class="hb-nav-pill" onclick="scrollToChapter('hb-ch7', this)">Chương 7: Phục hồi &amp; Checklist</button>
+      <button type="button" class="hb-nav-pill" onclick="scrollToChapter('hb-app', this)">Phụ lục: Danh bạ 24/7</button>
+    </div>
+
+    <div class="hb-body" id="hbBody">
+      <div class="hb-chapter" id="hb-intro">
+        <span class="hb-chap-tag">Lời nói đầu &amp; Hướng dẫn tra cứu</span>
+        <h3>Đồng hành cùng bạn kiến tạo không gian mạng an toàn</h3>
+        <p>Nhiều người vẫn mang định kiến rằng “chuyện trên mạng là ảo, tắt điện thoại đi là hết”. Thực tế hoàn toàn ngược lại: lời nói ác ý, hình ảnh cắt ghép hay tin đồn thất thiệt không hề biến mất khi ta tắt màn hình. Chúng bám theo nạn nhân vào đời sống thực và tồn tại lâu dài dưới dạng “dấu chân số”.</p>
+        <div class="hb-callout">
+          <strong>Hướng dẫn sử dụng cẩm nang hiệu quả:</strong>
+          <ul style="margin:6px 0 0;padding-left:18px">
+            <li><strong>Nếu đang gặp tình huống khẩn cấp:</strong> Chuyển ngay tới <em>Chương 4 (Quy trình 5 bước ứng phó)</em> và <em>Phụ lục (Danh bạ hỗ trợ 24/7)</em>.</li>
+            <li><strong>Nếu muốn trang bị kiến thức phòng ngừa toàn diện:</strong> Đọc tuần tự từ Chương 1 đến Chương 7 và thực hành <em>Checklist 12 bước bảo mật</em>.</li>
+            <li><strong>Nếu là phụ huynh hoặc giáo viên:</strong> Đặc biệt lưu ý <em>Mục 2.4 (Dấu hiệu cảnh báo sớm)</em>, <em>Chương 5</em> và <em>Chương 6</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hb-chapter" id="hb-ch1">
+        <span class="hb-chap-tag">Chương 1</span>
+        <h3>Tổng quan về Bắt nạt trên Không gian mạng</h3>
+        <h4>1.1. Khái niệm và 3 yếu tố cốt lõi</h4>
+        <p><strong>Bắt nạt trên không gian mạng (Cyberbullying)</strong> là hành vi sử dụng thiết bị công nghệ số và nền tảng trực tuyến để cố ý quấy rối, đe dọa, xúc phạm, bôi nhọ, cô lập hoặc gây tổn hại tinh thần, danh dự cho người khác. Hành vi này hội tụ 3 yếu tố: (1) Tính cố ý gây tổn thương; (2) Tính lặp lại theo thời gian hoặc lan tỏa rộng rãi; (3) Sự mất cân bằng quyền lực.</p>
+        <h4>1.2. Cơ chế tâm lý đằng sau hành vi bắt nạt mạng</h4>
+        <ul>
+          <li><strong>Hiệu ứng giải ức chế trực tuyến:</strong> Giao tiếp qua màn hình làm giảm khả năng thấu cảm vì không nhìn thấy tổn thương thực tế của đối phương.</li>
+          <li><strong>Tâm lý đám đông:</strong> Người dùng dễ hùa theo bình luận công kích vì nghĩ trách nhiệm cá nhân bị pha loãng.</li>
+          <li><strong>Ảo giác an toàn khi ẩn danh:</strong> Tin rằng dùng tài khoản ảo sẽ thoát khỏi mọi hậu quả pháp lý.</li>
+        </ul>
+        <div class="hb-callout">
+          <strong>Thông điệp cốt lõi:</strong> Bắt nạt trên không gian mạng KHÔNG phải điều bạn buộc phải chấp nhận. Nếu bạn đang là nạn nhân: <strong>Lỗi hoàn toàn KHÔNG thuộc về bạn.</strong>
+        </div>
+      </div>
+
+      <div class="hb-chapter" id="hb-ch2">
+        <span class="hb-chap-tag">Chương 2</span>
+        <h3>Nhận diện 10 Hình thức Bắt nạt Mạng &amp; Ranh giới Đỏ</h3>
+        <div class="hb-table-wrap">
+          <table class="hb-table">
+            <thead>
+              <tr><th style="width:28%">Hình thức</th><th>Biểu hiện &amp; Ví dụ điển hình</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Quấy rối &amp; Công kích</strong></td><td>Liên tục nhắn tin xúc phạm, miệt thị ngoại hình (body shaming), vùng miền hoặc bình luận thô tục.</td></tr>
+              <tr><td><strong>2. Bôi nhọ &amp; Tin đồn</strong></td><td>Bịa đặt chuyện sai sự thật, cắt ghép tin nhắn, gửi bài ẩn danh lên trang Confession để hạ thấp danh dự.</td></tr>
+              <tr><td><strong>3. Cô lập, Tẩy chay</strong></td><td>Cố ý loại trừ khỏi nhóm chat lớp/nhóm học tập; lập nhóm riêng nói xấu, kêu gọi bạn bè xa lánh.</td></tr>
+              <tr><td><strong>4. Mạo danh</strong></td><td>Lập tài khoản giả dùng tên và ảnh thật của nạn nhân để nhắn tin xúc phạm hoặc lừa đảo vay tiền.</td></tr>
+              <tr><td><strong>5. Lộ thông tin cá nhân</strong></td><td>Công khai số điện thoại, địa chỉ nhà, ảnh riêng tư hoặc tin nhắn tâm sự kín khi chưa được đồng ý.</td></tr>
+              <tr><td><strong>6. Cắt ghép &amp; Deepfake AI</strong></td><td>Dùng AI ghép khuôn mặt, giọng nói nạn nhân vào ảnh chế bôi bác hoặc nội dung nhạy cảm.</td></tr>
+              <tr><td><strong>7. Rình rập trực tuyến</strong></td><td>Theo dõi sát sao lịch trình, địa điểm check-in của nạn nhân kèm lời đe dọa tìm đến tận nơi.</td></tr>
+              <tr><td><strong>8. Tấn công tập thể</strong></td><td>Kêu gọi hội nhóm hàng nghìn người tràn vào trang cá nhân công kích hoặc báo cáo sập tài khoản.</td></tr>
+              <tr><td><strong>9. Bắt nạt trong Game</strong></td><td>Lăng mạ nặng nề qua voice chat, phá trận hoặc truy tìm mạng xã hội cá nhân để quấy rối.</td></tr>
+              <tr><td><strong>10. Quấy rối &amp; Tống tiền</strong></td><td>Dụ dỗ gọi video/gửi ảnh nhạy cảm rồi quay lén màn hình, đe dọa phát tán nếu không chuyển tiền.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="hb-chapter" id="hb-ch3">
+        <span class="hb-chap-tag">Chương 3</span>
+        <h3>Tác động Đa chiều &amp; Khung Pháp lý tại Việt Nam</h3>
+        <div class="hb-table-wrap">
+          <table class="hb-table">
+            <thead>
+              <tr><th style="width:30%">Căn cứ pháp lý</th><th>Hành vi bị xử lý &amp; Chế tài áp dụng</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Luật An ninh mạng 2018</strong></td><td>Nghiêm cấm đưa thông tin sai sự thật, vu khống, xúc phạm danh dự, xâm hại trẻ em trên mạng; buộc gỡ bỏ và khóa tài khoản.</td></tr>
+              <tr><td><strong>Luật Trẻ em 2016</strong></td><td>Nghiêm cấm tiết lộ đời sống riêng tư, bí mật cá nhân của trẻ em; Tổng đài 111 can thiệp bảo vệ khẩn cấp.</td></tr>
+              <tr><td><strong>Nghị định 15/2020/NĐ-CP</strong></td><td>Phạt tiền 5 – 10 triệu đồng (cá nhân) hoặc 10 – 20 triệu đồng (tổ chức) khi chia sẻ thông tin giả mạo, vu khống.</td></tr>
+              <tr><td><strong>Bộ luật Hình sự 2015</strong><br>(Điều 155, 156, 170)</td><td>Truy cứu hình sự <em>Tội làm nhục người khác</em> (tù đến 05 năm), <em>Tội vu khống</em> (đến 07 năm), <em>Tội cưỡng đoạt tài sản</em> (đến 20 năm).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="hb-chapter" id="hb-ch4">
+        <span class="hb-chap-tag">Chương 4 · Ứng phó khẩn cấp</span>
+        <h3>Quy trình 5 Bước Ứng phó Chuẩn hóa dành cho Nạn nhân</h3>
+        <ul>
+          <li><strong>Bước 1 – Dừng lại &amp; Hạ nhiệt:</strong> Không đôi co hay trả đũa. Ngắt kết nối 15–30 phút, hít thở sâu 4-7-8.</li>
+          <li><strong>Bước 2 – Lưu giữ Bằng chứng (TRƯỚC KHI chặn):</strong> Chụp toàn màn hình rõ nội dung và thời gian; sao chép URL/ID gốc; quay video màn hình; lưu dự phòng lên Drive/iCloud.</li>
+          <li><strong>Bước 3 – Chặn &amp; Báo cáo (Report):</strong> Chặn/Hạn chế tài khoản vi phạm, bật lọc từ khóa tiêu cực và báo cáo cho nền tảng.</li>
+          <li><strong>Bước 4 – Gia cố Bảo mật:</strong> Chuyển bài viết sang “Bạn bè/Chỉ mình tôi”, ẩn danh sách bạn bè, bật xét duyệt tag, đổi mật khẩu mạnh 12+ ký tự và bật 2FA.</li>
+          <li><strong>Bước 5 – Lên tiếng &amp; Tìm hỗ trợ:</strong> Chia sẻ với cha mẹ, thầy cô, chuyên viên tâm lý hoặc gọi Tổng đài 111 / Công an 113.</li>
+        </ul>
+      </div>
+
+      <div class="hb-chapter" id="hb-ch5">
+        <span class="hb-chap-tag">Chương 5 · Case Studies</span>
+        <h3>Phân tích 5 Tình huống Thực tế &amp; Kịch bản Xử lý</h3>
+        <div class="hb-case">
+          <h5>1. Bị đăng bài “bóc phốt” vô căn cứ trên Confession</h5>
+          <p><strong>Xử lý chuẩn:</strong> Chụp màn hình, lưu URL; yêu cầu Admin gỡ bài theo Nghị định 15/2020/NĐ-CP; báo giáo viên chủ nhiệm để xác minh bảo vệ danh dự. Không cãi tay đôi với nick ảo.</p>
+        </div>
+        <div class="hb-case">
+          <h5>2. Bị cắt ghép ảnh Deepfake hoặc đe dọa tống tiền (Sextortion)</h5>
+          <p><strong>Xử lý chuẩn:</strong> TUYỆT ĐỐI KHÔNG chuyển tiền; chụp lưu bằng chứng và số tài khoản kẻ đe dọa; khóa danh sách bạn bè; báo Cha mẹ và Công an. Dùng công cụ <strong>Take It Down (takeitdown.ncmec.org)</strong> để ngăn phát tán ảnh.</p>
+        </div>
+        <div class="hb-case">
+          <h5>3. Bị cô lập, lập nhóm chat riêng nói xấu</h5>
+          <p><strong>Xử lý chuẩn:</strong> Lưu bằng chứng; trao đổi riêng với giáo viên chủ nhiệm hoặc chuyên viên tâm lý; mở rộng kết nối ở câu lạc bộ, hoạt động tích cực.</p>
+        </div>
+        <div class="hb-case">
+          <h5>4. Bị mạo danh tài khoản đi lừa đảo</h5>
+          <p><strong>Xử lý chuẩn:</strong> Chụp ảnh tài khoản giả đóng dấu “GIẢ MẠO” đăng cảnh báo trên trang thật; nhờ bạn bè cùng Report “Giả mạo tôi”; trình báo Công an nếu có hành vi chiếm đoạt tài sản.</p>
+        </div>
+        <div class="hb-case">
+          <h5>5. Bị tấn công tập thể (Dogpiling)</h5>
+          <p><strong>Xử lý chuẩn:</strong> Khóa trang cá nhân về chế độ riêng tư, tắt bình luận và tin nhắn chờ từ người lạ trong 1–2 tuần; tạm rời mạng xã hội vài ngày để “bão mạng” lắng xuống.</p>
+        </div>
+      </div>
+
+      <div class="hb-chapter" id="hb-ch6">
+        <span class="hb-chap-tag">Chương 6</span>
+        <h3>Vai trò của Người chứng kiến, Gia đình và Nhà trường</h3>
+        <ul>
+          <li><strong>Người chứng kiến (3 KHÔNG – 3 NÊN):</strong> Không like/share tiếp sức, không đổ lỗi nạn nhân, không kích động tranh cãi. Nên nhắn tin động viên riêng, âm thầm Report nội dung xấu và báo cho người lớn có trách nhiệm.</li>
+          <li><strong>Phụ huynh:</strong> Lắng nghe không phán xét, khẳng định “Đây không phải lỗi của con”; KHÔNG tịch thu điện thoại hay mắng mỏ trẻ.</li>
+        </ul>
+      </div>
+
+      <div class="hb-chapter" id="hb-ch7">
+        <span class="hb-chap-tag">Chương 7</span>
+        <h3>Phục hồi Sức khỏe Tinh thần &amp; Checklist 12 Bước Lá chắn số</h3>
+        <p>Áp dụng quy tắc <strong>T.H.I.N.K</strong> trước khi đăng bài (True – Đúng sự thật, Helpful – Hữu ích, Inspiring – Truyền cảm hứng, Necessary – Cần thiết, Kind – Tử tế) và thực hành checklist bảo mật:</p>
+        <div class="hb-checklist">
+          <label class="hb-check-item"><input type="checkbox"> 1. Đã bật Xác thực 2 yếu tố (2FA) cho tất cả tài khoản quan trọng.</label>
+          <label class="hb-check-item"><input type="checkbox"> 2. Sử dụng mật khẩu riêng biệt, tối thiểu 12 ký tự cho từng nền tảng.</label>
+          <label class="hb-check-item"><input type="checkbox"> 3. Tuyệt đối không chia sẻ mật khẩu, mã OTP cho bất kỳ ai.</label>
+          <label class="hb-check-item"><input type="checkbox"> 4. Không đăng công khai số CCCD, số điện thoại, địa chỉ nhà, thẻ học sinh.</label>
+          <label class="hb-check-item"><input type="checkbox"> 5. Tắt định vị (GPS) khi đăng ảnh check-in theo thời gian thực.</label>
+          <label class="hb-check-item"><input type="checkbox"> 6. Cài đặt quyền riêng tư “Bạn bè” cho bài đăng và ẩn danh sách bạn bè.</label>
+          <label class="hb-check-item"><input type="checkbox"> 7. Bật chế độ xét duyệt bài viết/hình ảnh được gắn thẻ (tag).</label>
+          <label class="hb-check-item"><input type="checkbox"> 8. Bật tính năng lọc bình luận chứa từ khóa tiêu cực/thô tục.</label>
+          <label class="hb-check-item"><input type="checkbox"> 9. Định kỳ rà soát và hủy kết bạn với các tài khoản ảo, tài khoản lạ.</label>
+          <label class="hb-check-item"><input type="checkbox"> 10. Không gửi hình ảnh/video nhạy cảm qua mạng (kể cả chế độ tự hủy).</label>
+          <label class="hb-check-item"><input type="checkbox"> 11. Hạn chế đăng ảnh rõ mặt trẻ nhỏ hoặc ảnh dễ bị cắt ghép công khai.</label>
+          <label class="hb-check-item"><input type="checkbox"> 12. Đã lưu số Tổng đài 111 và biết rõ ít nhất 2 người lớn đáng tin cậy.</label>
+        </div>
+      </div>
+
+      <div class="hb-chapter" id="hb-app">
+        <span class="hb-chap-tag">Phụ lục</span>
+        <h3>Danh bạ Các Kênh Hỗ trợ Chính thống tại Việt Nam</h3>
+        <div class="hb-table-wrap">
+          <table class="hb-table">
+            <thead>
+              <tr><th style="width:30%">Cơ quan / Kênh hỗ trợ</th><th style="width:28%">Liên hệ</th><th>Phạm vi hỗ trợ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Tổng đài Quốc gia Bảo vệ Trẻ em</strong></td><td>Gọi <strong>111</strong> (Miễn phí, 24/7)</td><td>Tư vấn tâm lý, hướng dẫn ứng phó và can thiệp khẩn cấp cho người dưới 18 tuổi.</td></tr>
+              <tr><td><strong>Cảnh sát Phản ứng nhanh</strong></td><td>Gọi <strong>113</strong> (24/7)</td><td>Hỗ trợ khẩn cấp khi có đe dọa tính mạng, an toàn thân thể hoặc tống tiền.</td></tr>
+              <tr><td><strong>Mạng lưới VN-COP</strong></td><td><strong>vn-cop.vn</strong></td><td>Tiếp nhận báo cáo nội dung độc hại, xâm hại trẻ em trên môi trường mạng.</td></tr>
+              <tr><td><strong>Công cụ gỡ ảnh nhạy cảm</strong></td><td><strong>takeitdown.ncmec.org</strong></td><td>Ngăn chặn và gỡ bỏ hình ảnh nhạy cảm của người dưới 18 tuổi trên mạng xã hội.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="hb-footer">
+      <span style="font-size:13px;color:var(--subtle)">Cẩm nang Nhận diện và Ứng phó với Bắt nạt trên Không gian mạng</span>
+      <button type="button" class="btn btn-primary" onclick="document.getElementById('modalBackdrop').classList.remove('show');document.getElementById('messageInput').focus()">Trò chuyện cùng AI ngay</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function byId(id) { return document.getElementById(id); }
+
+  window.closeRulesModal = function() {
+    var modal = byId("welcomeRulesModal");
+    if (modal) modal.classList.remove("show");
+    document.body.style.overflow = "";
+  };
+
+  if (byId("welcomeRulesModal")?.classList.contains("show")) {
+    document.body.style.overflow = "hidden";
+  }
+
+  window.openHandbook = function() {
+    var modal = byId("modalBackdrop");
+    if (modal) modal.classList.add("show");
+  };
+
+  window.scrollToChapter = function(chapterId, btnEl) {
+    var body = byId("hbBody");
+    var target = byId(chapterId);
+    if (body && target) {
+      body.scrollTo({ top: target.offsetTop - body.offsetTop, behavior: "smooth" });
+    }
+    document.querySelectorAll(".hb-nav-pill").forEach(function(p) { p.classList.remove("active"); });
+    if (btnEl) btnEl.classList.add("active");
+  };
+
+  // External Libraries Loader (KaTeX, PDF.js, Mammoth)
+  function injectCss(url) {
+    var l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = url;
+    document.head.appendChild(l);
+  }
+  function injectScript(url) {
+    return new Promise(function(resolve, reject) {
+      var s = document.createElement("script");
+      s.src = url; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  var cdn = "https://cdn.jsdelivr.net";
+  var katexBase = cdn + "/npm/katex@0.16.11/dist/";
+  injectCss(katexBase + "katex.min.css");
+  injectScript(katexBase + "katex.min.js").then(function() {
+    return injectScript(katexBase + "contrib/auto-render.min.js");
+  }).catch(function() {});
+
+  async function ensurePdfLib() {
+    if (typeof window.pdfjsLib !== "undefined") return window.pdfjsLib;
+    await injectScript(cdn + "/npm/pdfjs-dist@3.11.174/build/pdf.min.js");
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdn + "/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    return window.pdfjsLib;
+  }
+
+  async function ensureMammothLib() {
+    if (typeof window.mammoth !== "undefined") return window.mammoth;
+    await injectScript(cdn + "/npm/mammoth@1.6.0/mammoth.browser.min.js");
+    return window.mammoth;
+  }
+
+  // Attachment State
+  window.safeNetFile = { text: "", name: "" };
+  window.safeNetImage = { name: "", dataUrl: "" };
+
+  var fileInput = byId("fileInput");
+  if (fileInput) {
+    fileInput.addEventListener("change", async function(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var status = byId("fileStatus");
+      status.style.color = "var(--primary)";
+      status.textContent = "Đang đọc tài liệu...";
+      window.safeNetFile.name = file.name;
+      window.safeNetFile.text = "";
+
+      try {
+        var lower = file.name.toLowerCase();
+        if (lower.endsWith(".txt")) {
+          window.safeNetFile.text = await file.text();
+        } else if (lower.endsWith(".pdf")) {
+          var pdfLib = await ensurePdfLib();
+          var buf = await file.arrayBuffer();
+          var pdf = await pdfLib.getDocument({ data: buf }).promise;
+          var full = "";
+          for (var i = 1; i <= pdf.numPages; i++) {
+            var page = await pdf.getPage(i);
+            var content = await page.getTextContent();
+            full += content.items.map(function(it) { return it.str; }).join(" ") + "\n";
+          }
+          window.safeNetFile.text = full.trim();
+        } else if (lower.endsWith(".docx")) {
+          var mammothLib = await ensureMammothLib();
+          var buf = await file.arrayBuffer();
+          var res = await mammothLib.extractRawText({ arrayBuffer: buf });
+          window.safeNetFile.text = res.value.trim();
+        }
+
+        if (!window.safeNetFile.text) {
+          status.style.color = "var(--accent)";
+          status.textContent = "Tài liệu rỗng hoặc dạng ảnh scan";
+        } else {
+          status.style.color = "var(--primary)";
+          status.textContent = "Đã nạp: " + file.name;
+        }
+      } catch (err) {
+        status.style.color = "var(--accent)";
+        status.textContent = "Lỗi đọc tệp: " + err.message;
+      }
+    });
+  }
+
+  var imageInput = byId("imageInput");
+  if (imageInput) {
+    imageInput.addEventListener("change", function(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        window.safeNetImage = { name: file.name, dataUrl: ev.target.result };
+        byId("imgPreviewThumb").src = ev.target.result;
+        byId("imgPreviewName").textContent = file.name;
+        byId("imgPreviewStrip").classList.add("active");
+        byId("fileStatus").textContent = "Đã đính kèm ảnh chụp màn hình";
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.clearImageAttachment = function() {
+    window.safeNetImage = { name: "", dataUrl: "" };
+    if (imageInput) imageInput.value = "";
+    byId("imgPreviewStrip").classList.remove("active");
+    byId("fileStatus").textContent = window.safeNetFile.name ? ("Đã nạp: " + window.safeNetFile.name) : "Chưa đính kèm tệp";
+  };
+
+  // Text-to-Speech (Vietnamese Voice Output)
+  var liveOverlay = byId("liveVoiceOverlay");
+  var liveStatusText = byId("liveStatusText");
+  var liveTranscript = byId("liveTranscript");
+  var liveMicTrigger = byId("liveMicTrigger");
+  var isLiveModeOpen = false;
+
+  window.speakVietnamese = function(text) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var cleanSpeech = text.replace(/\*\*/g, "").replace(/[#*`]/g, "").replace(/\n+/g, ". ");
+    var utter = new SpeechSynthesisUtterance(cleanSpeech);
+    utter.lang = "vi-VN";
+    utter.rate = 1.05;
+
+    var voices = window.speechSynthesis.getVoices();
+    var viVoice = voices.find(function(v) { return v.lang.toLowerCase().includes("vi"); });
+    if (viVoice) utter.voice = viVoice;
+
+    utter.onstart = function() {
+      if (liveOverlay) {
+        liveOverlay.classList.remove("listening");
+        liveOverlay.classList.add("speaking");
+      }
+      if (liveStatusText) liveStatusText.textContent = "Trợ lý AI đang trả lời...";
+    };
+    utter.onend = function() {
+      if (liveOverlay) liveOverlay.classList.remove("speaking");
+      if (liveStatusText) liveStatusText.textContent = "Nhấn nút Micro để nói tiếp";
+    };
+    window.speechSynthesis.speak(utter);
+  };
+
+  window.stopBotSpeech = function() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (liveOverlay) liveOverlay.classList.remove("speaking");
+    if (liveStatusText) liveStatusText.textContent = "Đã dừng giọng đọc · Nhấn Micro để nói";
+  };
+
+  // Speech Recognition (Shared for Composer Mic & Live Voice Bot)
+  var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recognition = null;
+  var isRecording = false;
+  var recordingTarget = "composer"; // 'composer' | 'live'
+
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = "vi-VN";
+    recognition.interimResults = false;
+
+    recognition.onstart = function() {
+      isRecording = true;
+      window.stopBotSpeech();
+      if (recordingTarget === "live") {
+        liveOverlay.classList.add("listening");
+        liveMicTrigger.classList.add("active");
+        liveStatusText.textContent = "Đang lắng nghe bạn nói...";
+      } else {
+        byId("micBtn")?.classList.add("recording");
+        byId("messageInput").placeholder = "Đang lắng nghe giọng nói của bạn...";
+      }
+    };
+
+    recognition.onresult = function(event) {
+      var transcript = event.results[0][0].transcript;
+      if (recordingTarget === "live") {
+        liveTranscript.innerHTML = '<div class="user-line"><strong>Bạn:</strong> ' + transcript + '</div><div class="bot-line"><em>Đang suy nghĩ câu trả lời ngắn gọn...</em></div>';
+        sendMessage(transcript, true);
+      } else {
+        var inp = byId("messageInput");
+        inp.value = (inp.value ? inp.value + " " : "") + transcript;
+        inp.dispatchEvent(new Event("input"));
+      }
+    };
+
+    recognition.onerror = function() {
+      isRecording = false;
+      liveOverlay?.classList.remove("listening");
+      liveMicTrigger?.classList.remove("active");
+      byId("micBtn")?.classList.remove("recording");
+      if (liveStatusText) liveStatusText.textContent = "Chưa nghe rõ, hãy nhấn Micro để nói lại";
+    };
+
+    recognition.onend = function() {
+      isRecording = false;
+      liveOverlay?.classList.remove("listening");
+      liveMicTrigger?.classList.remove("active");
+      byId("micBtn")?.classList.remove("recording");
+      byId("messageInput").placeholder = "Nhập câu hỏi ngắn gọn hoặc mô tả tình huống của bạn...";
+    };
+  }
+
+  var micBtn = byId("micBtn");
+  if (micBtn) {
+    if (!recognition) {
+      micBtn.style.display = "none";
+    } else {
+      micBtn.addEventListener("click", function() {
+        if (isRecording) {
+          recognition.stop();
+        } else {
+          recordingTarget = "composer";
+          recognition.start();
+        }
+      });
+    }
+  }
+
+  window.openLiveVoice = function() {
+    isLiveModeOpen = true;
+    liveOverlay.classList.add("show");
+    document.body.style.overflow = "hidden";
+    window.speakVietnamese("Chào bạn, mình đang sẵn sàng lắng nghe. Hãy bấm nút micro và kể cho mình nghe nhé.");
+  };
+
+  window.closeLiveVoice = function() {
+    isLiveModeOpen = false;
+    window.stopBotSpeech();
+    if (isRecording && recognition) recognition.stop();
+    liveOverlay.classList.remove("show");
+    document.body.style.overflow = "";
+  };
+
+  window.toggleLiveSpeech = function() {
+    if (!recognition) {
+      alert("Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. Hãy dùng Chrome hoặc Edge nhé.");
+      return;
+    }
+    if (isRecording) {
+      recognition.stop();
+    } else {
+      recordingTarget = "live";
+      recognition.start();
+    }
+  };
+
+  // 6 Scenario Groups
+  var SCENARIOS = [
+    {
+      title: "1. Xúc phạm, chế giễu cá nhân",
+      desc: "Bị bình luận ác ý, miệt thị ngoại hình trên nhóm chat",
+      prompt: "Mình đang bị một nhóm bạn chế giễu ngoại hình và xúc phạm trong nhóm chat. Mình nên làm gì?"
+    },
+    {
+      title: "2. Lan truyền tin đồn sai sự thật",
+      desc: "Bị bịa đặt thông tin trên Confession ảnh hưởng danh dự",
+      prompt: "Có người tung tin đồn sai sự thật về mình trên Confession. Mình cần xử lý thế nào?"
+    },
+    {
+      title: "3. Cô lập, tẩy chay trực tuyến",
+      desc: "Bị loại khỏi nhóm hoặc kêu gọi mọi người xa lánh",
+      prompt: "Mình đang bị lập nhóm riêng nói xấu và cô lập khỏi lớp. Mình phải làm sao?"
+    },
+    {
+      title: "4. Đe dọa, gây áp lực tâm lý",
+      desc: "Bị nhắn tin hăm dọa hoặc ép buộc làm theo ý muốn",
+      prompt: "Có tài khoản lạ nhắn tin đe dọa và ép mình làm theo yêu cầu của họ. Mình nên xử lý thế nào?"
+    },
+    {
+      title: "5. Giả mạo & cắt ghép ảnh AI",
+      desc: "Bị lập nick giả hoặc cắt ghép ảnh nhạy cảm",
+      prompt: "Có người lấy ảnh cá nhân của mình để lập nick giả hoặc cắt ghép ảnh xấu. Mình cần làm gì ngay?"
+    },
+    {
+      title: "6. Phân biệt mâu thuẫn thông thường",
+      desc: "Tranh luận bất đồng quan điểm nhưng chưa rõ mức độ",
+      prompt: "Làm sao để phân biệt giữa tranh luận bình thường trên mạng và hành vi bắt nạt trực tuyến?"
+    }
+  ];
+
+  var messagesEl = byId("messages");
+  var inputEl = byId("messageInput");
+  var sendBtn = byId("sendBtn");
+  var form = byId("chatForm");
+  var history = [];
+  var busy = false;
+
+  function renderSuggestions() {
+    var box = byId("suggestions");
+    if (!box) return;
+    box.innerHTML = "";
+    SCENARIOS.forEach(function(item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "scenario-btn";
+      btn.innerHTML = "<strong>" + item.title + "</strong><span>" + item.desc + "</span>";
+      btn.addEventListener("click", function() { sendMessage(item.prompt, false); });
+      box.appendChild(btn);
+    });
+  }
+  renderSuggestions();
+
+  window.switchMode = function(mode) {
+    byId("tabConsult").classList.toggle("active", mode === "consult");
+    byId("tabSimulate").classList.toggle("active", mode === "simulate");
+    byId("modeHint").textContent = mode === "consult"
+      ? "Chế độ giải đáp nhanh & trọng tâm"
+      : "Chế độ đóng vai thực hành kỹ năng ứng phó";
+
+    if (mode === "simulate") {
+      sendMessage("Hãy đưa ra cho mình 1 tình huống giả định ngắn gọn về bắt nạt mạng kèm 3 lựa chọn xử lý A, B, C để mình chọn thử.", false);
+    }
+  };
+
+  window.startSimulationMode = function() {
+    document.getElementById("chat").scrollIntoView({ behavior: "smooth" });
+    switchMode("simulate");
+  };
+
+  window.useStarter = function(promptText) {
+    document.getElementById("chat").scrollIntoView({ behavior: "smooth" });
+    inputEl.value = promptText;
+    inputEl.dispatchEvent(new Event("input"));
+    inputEl.focus();
+  };
+
+  function timeLabel() {
+    return new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit" }).format(new Date());
+  }
+
+  function addMessage(role, text, imageSrc) {
+    var w = byId("welcome");
+    if (w) w.remove();
+
+    var row = document.createElement("div");
+    row.className = "msg-row " + (role === "user" ? "user" : "assistant");
+
+    if (role !== "user") {
+      var avatar = document.createElement("div");
+      avatar.className = "msg-avatar";
+      avatar.textContent = "3A";
+      row.appendChild(avatar);
+    }
+
+    var wrap = document.createElement("div");
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    if (imageSrc) {
+      var img = document.createElement("img");
+      img.src = imageSrc;
+      img.style.cssText = "max-width:220px;border-radius:10px;display:block;margin-bottom:8px;border:1px solid rgba(255,255,255,0.3)";
+      bubble.appendChild(img);
+    }
+
+    var contentDiv = document.createElement("div");
+    var safeHtml = text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\*\*([^*]+?)\*{1,2}/g, "<strong>$1</strong>")
+      .replace(/\*/g, "");
+    contentDiv.innerHTML = safeHtml;
+    bubble.appendChild(contentDiv);
+
+    var footer = document.createElement("div");
+    footer.className = "msg-footer";
+
+    var time = document.createElement("span");
+    time.className = "msg-time";
+    time.textContent = timeLabel();
+    footer.appendChild(time);
+
+    if (role !== "user") {
+      var speakBtn = document.createElement("button");
+      speakBtn.type = "button";
+      speakBtn.className = "speak-mini-btn";
+      speakBtn.textContent = "Nghe đọc";
+      speakBtn.addEventListener("click", function() { window.speakVietnamese(text); });
+      footer.appendChild(speakBtn);
+    }
+
+    wrap.appendChild(bubble);
+    wrap.appendChild(footer);
+    row.appendChild(wrap);
+    messagesEl.appendChild(row);
+
+    if (role !== "user" && typeof window.renderMathInElement === "function") {
+      window.renderMathInElement(bubble, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    }
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function setBusy(val) {
+    busy = val;
+    sendBtn.disabled = val;
+    inputEl.disabled = val;
+  }
+
+  async function sendMessage(text, isFromLiveVoice) {
+    var clean = text.trim();
+    if ((!clean && !window.safeNetImage.dataUrl) || busy || clean.length > 4000) return;
+
+    var attachedImg = window.safeNetImage.dataUrl;
+    var attachedImgName = window.safeNetImage.name;
+    var displayMsg = clean || ("Đã gửi ảnh chụp màn hình: " + attachedImgName);
+
+    addMessage("user", displayMsg, attachedImg);
+    inputEl.value = "";
+    byId("counter").textContent = "0/4000";
+    inputEl.style.height = "auto";
+    clearImageAttachment();
+    setBusy(true);
+
+    // Optimize prompt for concise, direct, actionable answers
+    var concisenessDirective = "\n[Yêu cầu định dạng phản hồi: Trả lời thật ngắn gọn, súc tích, đi thẳng vào trọng tâm dưới 120 từ; chia tối đa 3-4 gạch đầu dòng hành động cụ thể, dễ nghe và dễ áp dụng ngay cho học sinh; không dùng biểu tượng cảm xúc.]";
+    var payloadMessage = clean + concisenessDirective;
+
+    if (attachedImgName) {
+      payloadMessage += "\n[Đính kèm ảnh chụp màn hình: " + attachedImgName + ". Hãy nhắc ngắn gọn cách lưu bằng chứng và bước xử lý chính.]";
+    }
+
+    try {
+      var fileObj = window.safeNetFile || { name: "", text: "" };
+      var response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: payloadMessage,
+          history: history.slice(-20),
+          fileName: fileObj.name,
+          fileContent: fileObj.text,
+          imageData: attachedImg || undefined
+        })
+      });
+
+      var data = await response.json().catch(function() { return {}; });
+      if (!response.ok) {
+        throw new Error(data.error || "Chưa thể kết nối hệ thống AI lúc này.");
+      }
+
+      var answer = (data.reply || "").trim();
+      history.push({ role: "user", text: clean });
+      history.push({ role: "model", text: answer });
+      addMessage("assistant", answer);
+
+      if (isFromLiveVoice || isLiveModeOpen) {
+        liveTranscript.innerHTML = '<div class="user-line"><strong>Bạn:</strong> ' + clean + '</div><div class="bot-line"><strong>SAFE NET AI:</strong> ' + answer + '</div>';
+        window.speakVietnamese(answer);
+      }
+    } catch (error) {
+      var errText = "Hệ thống chưa kết nối được với máy chủ AI. " + error.message;
+      addMessage("assistant", errText);
+      if (isFromLiveVoice || isLiveModeOpen) {
+        liveTranscript.innerHTML = '<div class="bot-line">' + errText + '</div>';
+        window.speakVietnamese(errText);
+      }
+    } finally {
+      setBusy(false);
+      if (!isLiveModeOpen) inputEl.focus();
+    }
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    sendMessage(inputEl.value, false);
+  });
+
+  inputEl.addEventListener("input", function() {
+    byId("counter").textContent = inputEl.value.length + "/4000";
+    inputEl.style.height = "auto";
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + "px";
+  });
+
+  inputEl.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  function newChat() {
+    if (busy) return;
+    history.length = 0;
+    clearImageAttachment();
+    window.stopBotSpeech();
+    messagesEl.innerHTML = '<div class="welcome" id="welcome"><h2>Bạn đang gặp chuyện gì trên mạng?</h2><p>Chọn nhanh tình huống bên dưới, nhập câu hỏi hoặc bấm <strong>Tương tác giọng nói</strong> để nói chuyện trực tiếp với AI.</p><div class="scenario-grid" id="suggestions"></div></div>';
+    renderSuggestions();
+    inputEl.focus();
+  }
+
+  byId("newChatTop")?.addEventListener("click", newChat);
+  byId("newChatCard")?.addEventListener("click", newChat);
+
+  byId("padletBtn")?.addEventListener("click", function() {
+    window.open("https://padlet.com", "_blank", "noopener,noreferrer");
+  });
+})();
+</script>
+</body>
+</html>
