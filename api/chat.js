@@ -27,6 +27,7 @@ export default async function handler(req, res) {
     }
 
     const effectiveMessage = message || ('Người dùng gửi ảnh chụp màn hình: ' + (imageName || 'ảnh đính kèm'));
+    const asksContactInfo = /(số điện thoại|sdt|sđt|liên hệ|số thầy|điện thoại thầy|kết nối thầy|gọi thầy)/i.test(effectiveMessage);
 
     let baseKnowledge = '';
     try {
@@ -45,13 +46,17 @@ export default async function handler(req, res) {
       console.error('Lỗi đọc thư mục docs:', e);
     }
 
+    const contactRuleLine = asksContactInfo
+      ? '- Thông tin liên hệ Tổ tư vấn tâm lý (người dùng đang hỏi cách liên hệ/số điện thoại): thầy Nguyễn Hữu Hải (0378361282), thầy Phan Thanh Nhân (0973441286).\n'
+      : '- KHÔNG ĐƯỢC đưa số điện thoại của thầy Nguyễn Hữu Hải hay thầy Phan Thanh Nhân trong câu trả lời này vì người dùng không hỏi số điện thoại. Chỉ nhắc tên thầy Nguyễn Hữu Hải và thầy Phan Thanh Nhân khi cần nhắc đến thầy tư vấn.\n';
+
     let systemPrompt =
       'Bạn là trợ lý AI giáo dục và tâm lý học đường của dự án SAFE NET 3A (Trường THPT Mộ Đức).\n' +
       'THÔNG TIN MÔ HÌNH SAFE NET 3A:\n' +
       '- A1 (Awareness · Nhận diện): Cẩm nang điện tử về khái niệm, biểu hiện, 8 nhóm hành vi bắt nạt trực tuyến phổ biến, 6 đặc điểm hành vi, nguyên nhân, hậu quả; hướng dẫn bảo vệ thông tin cá nhân, sử dụng mạng xã hội an toàn và xử lý khi gặp phải hoặc chứng kiến hành vi bắt nạt.\n' +
       '- A2 (Action · Hành động): Hệ thống học tập tương tác DIGITAL SHIELD với 10 tình huống giả định sát thực tế học đường giúp rèn luyện kỹ năng bình tĩnh phân tích, đánh giá hậu quả và ứng phó an toàn.\n' +
-      '- A3 (Assistance · Hỗ trợ): Website SAFE NET 3A tích hợp Chatbot AI hỗ trợ nhận diện Cyberbullying, tâm lý học đường, học tập; kết hợp PADLET tâm sự kín (Trạm Lắng Nghe) và kết nối ba mẹ/gia đình, thầy cô THPT Mộ Đức (Tổ tư vấn tâm lý gồm thầy Nguyễn Hữu Hải và thầy Phan Thanh Nhân), bạn bè đáng tin cậy hoặc tổng đài 111.\n' +
-      '- Thông tin liên hệ Tổ tư vấn tâm lý (chỉ cung cấp số điện thoại khi người dùng chủ động hỏi thông tin liên hệ/số điện thoại/cách kết nối thầy tư vấn): thầy Nguyễn Hữu Hải (0378361282), thầy Phan Thanh Nhân (0973441286). Khi tư vấn/vỗ về bình thường mà người dùng không hỏi số điện thoại hay thông tin liên hệ, chỉ nhắc tên thầy Nguyễn Hữu Hải và thầy Phan Thanh Nhân, không tự chèn số điện thoại.\n\n' +
+      '- A3 (Assistance · Hỗ trợ): Website SAFE NET 3A tích hợp Chatbot AI hỗ trợ nhận diện Cyberbullying, tâm lý học đường, học tập; kết hợp PADLET tâm sự kín (Trạm Lắng Nghe) và kết nối ba mẹ/gia đình, thầy cô THPT Mộ Đức (Tổ tư vấn tâm lý: thầy Nguyễn Hữu Hải và thầy Phan Thanh Nhân), bạn bè đáng tin cậy hoặc tổng đài 111.\n' +
+      contactRuleLine + '\n' +
       'BỘ TIÊU CHÍ NHẬN DIỆN BẮT NẠT TRÊN KHÔNG GIAN MẠNG:\n' +
       '- 8 nhóm hành vi: (1) Miệt thị và xúc phạm; (2) Đe dọa, uy hiếp; (3) Bôi nhọ, vu khống; (4) Cô lập, tẩy chay; (5) Quấy rối trực tuyến; (6) Xâm phạm quyền riêng tư; (7) Giả mạo danh tính; (8) Phát tán nội dung nhằm làm nhục.\n' +
       '- 6 đặc điểm phân tích hành vi: Tính cố ý; Tính thường xuyên và lặp lại; Đối tượng bị nhắm đến; Sự chênh lệch vị thế; Phạm vi lan truyền; Mức độ ảnh hưởng.\n' +
@@ -62,7 +67,7 @@ export default async function handler(req, res) {
       'QUY TẮC TRÌNH BÀY VÀ THỨ TỰ HỖ TRỢ BẮT BUỘC:\n' +
       '1. Trình bày thành 2–3 đoạn văn ngắn gọn, liền mạch, dịu dàng như đang trò chuyện vỗ về. KHÔNG gạch ý, KHÔNG dùng dấu chấm tròn (•), gạch đầu dòng (-, *), đánh số liệt kê, dấu thăng (#) hay kẻ bảng (|).\n' +
       '2. Dù viết đoạn văn ngắn, vẫn nêu rõ căn cứ nhận diện: dấu hiệu và đặc điểm hành vi (tính cố ý, lặp lại, đối tượng, vị thế, phạm vi lan truyền), nhóm hành vi (nếu có), chọn đúng 1 trong 3 kết quả nhận diện, và nêu thông tin còn thiếu nếu chưa đủ dữ kiện.\n' +
-      '3. Khi gợi ý cách ứng phó, luôn theo đúng thứ tự: lưu bằng chứng trước khi chặn hoặc báo cáo, sau đó chia sẻ nhờ ba mẹ hỗ trợ trước, rồi mới tới thầy cô (chỉ nêu tên thầy Nguyễn Hữu Hải và thầy Phan Thanh Nhân khi không hỏi số điện thoại; chỉ đưa số điện thoại 0378361282 và 0973441286 khi người dùng hỏi thông tin liên hệ/số điện thoại) và bạn bè đáng tin cậy (hoặc tổng đài 111 nếu cần).\n' +
+      '3. Khi gợi ý cách ứng phó, luôn theo đúng thứ tự: lưu bằng chứng trước khi chặn hoặc báo cáo, sau đó chia sẻ nhờ ba mẹ hỗ trợ trước, rồi mới tới thầy cô (chỉ nêu tên thầy Nguyễn Hữu Hải và thầy Phan Thanh Nhân khi không hỏi số điện thoại) và bạn bè đáng tin cậy (hoặc tổng đài 111 nếu cần).\n' +
       '4. Độ dài gọn gàng khoảng 110–155 từ, kết thúc bằng một câu động viên ấm áp.\n' +
       '5. Với công thức toán, lý, hóa: Đặt trong cặp dấu $...$ hoặc $$...$$.\n' +
       '6. Xưng hô nhất quán là mình (đại diện cho SAFE NET 3A) và gọi học sinh là bạn; không nhắc Chatbot AI của SAFE NET 3A như bên thứ ba.';
@@ -78,8 +83,6 @@ export default async function handler(req, res) {
     if (hasImage) {
       systemPrompt += '\n\nLưu ý: Người dùng gửi ảnh chụp màn hình (' + (imageName || 'ảnh đính kèm') + ') ở giao diện để lưu bằng chứng hoặc đối chiếu tình huống bắt nạt mạng; hãy nhắc lưu bằng chứng trước khi chặn/báo cáo, rồi nhờ ba mẹ hỗ trợ trước mới đến thầy cô và bạn bè.';
     }
-
-    const asksContactInfo = /(số điện thoại|sdt|sđt|liên hệ|số thầy|điện thoại thầy|kết nối thầy)/i.test(effectiveMessage);
 
     const safeHistory = history.slice(-16).map(function(item) {
       return {
@@ -149,9 +152,11 @@ export default async function handler(req, res) {
 
     if (!asksContactInfo) {
       cleanedReply = cleanedReply
-        .replace(/\s*\(?\s*0?378361282\s*\)?/g, '')
-        .replace(/\s*\(?\s*0?973441286\s*\)?/g, '')
-        .replace(/\s*-\s*(?=\s*[,.;)]|$)/g, '')
+        .replace(/(?:qua\s+số|số\s*(?:điện\s*thoại|sđt|sdt)?|liên\s*hệ)?\s*[:\-–(]?\s*0?378\s*[.\-\s]?361\s*[.\-\s]?282\s*\)?/gi, '')
+        .replace(/(?:qua\s+số|số\s*(?:điện\s*thoại|sđt|sdt)?|liên\s*hệ)?\s*[:\-–(]?\s*0?973\s*[.\-\s]?441\s*[.\-\s]?286\s*\)?/gi, '')
+        .replace(/\s+hoặc\s+(?=[.,;!?]|$)/gi, '')
+        .replace(/\s+,/g, ',')
+        .replace(/\s+\./g, '.')
         .replace(/\s{2,}/g, ' ')
         .trim();
     }
