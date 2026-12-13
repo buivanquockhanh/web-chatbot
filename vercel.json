@@ -1,7 +1,8 @@
 {
   "functions": {
     "api/chat.js": {
-      "includeFiles": "docs/**"
+      "includeFiles": "docs/**",
+      "maxDuration": 30
     }
   }
 }
